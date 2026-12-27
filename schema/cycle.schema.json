@@ -1,0 +1,123 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/danifernandezs/openshift-5-ledger/blob/main/schema/cycle.schema.json",
+  "title": "Observer run (DRAFT v0)",
+  "description": "One file per cron run in cycles/YYYY/MM/DD/<hour>.json, append-only. It summarizes what was queried (with the hash of every response), what was added, what was re-verified and which alerts were raised. Re-verifications are only detailed when the result CHANGES with respect to the first time; otherwise counters. Format under design.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "started_at", "finished_at", "tools", "scope", "queries", "added", "checks", "alerts", "previous"],
+  "properties": {
+    "schema": { "const": "ledger.cycle/v0", "description": "Format version of this record." },
+    "started_at": { "type": "string", "format": "date-time" },
+    "finished_at": { "type": "string", "format": "date-time" },
+    "tools": {
+      "description": "Versions of everything used, for reproducibility.",
+      "type": "object",
+      "additionalProperties": { "type": "string" },
+      "required": ["observer", "cosign", "gpg"]
+    },
+    "scope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["channels", "archs"],
+      "properties": {
+        "channels": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+        "archs": { "type": "array", "items": { "enum": ["x86_64", "aarch64", "s390x", "ppc64le", "multi"] } }
+      }
+    },
+    "queries": {
+      "description": "Every source queried, with the hash of the response. A hash in git proves the content did not change; the artifact (when stored) proves what it contained.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["kind", "url", "fetched_at", "http_status", "sha256"],
+        "properties": {
+          "kind": { "description": "graph | tags | manifest | blob | signature-1 | policy | keys | channels", "type": "string" },
+          "url": { "type": "string" },
+          "fetched_at": { "type": "string", "format": "date-time" },
+          "http_status": { "type": "integer" },
+          "sha256": { "description": "SHA-256 of the bytes received (normalized when the source has no stable ordering).", "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+          "size": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "added": {
+      "description": "New files written in this cycle, by type (ids are the hexadecimal part).",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "keys": { "type": "array", "items": { "type": "string" } },
+        "releases": { "type": "array", "items": { "type": "string" } },
+        "signatures": { "type": "array", "items": { "type": "string" } },
+        "artifacts": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "checks": {
+      "description": "Re-verifications performed on already recorded data. `changed` details only those whose result differs from the previous one.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["signatures", "artifacts"],
+      "properties": {
+        "signatures": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["total", "ok", "failed", "unchecked"],
+          "properties": {
+            "total": { "type": "integer", "minimum": 0 },
+            "ok": { "type": "integer", "minimum": 0 },
+            "failed": { "type": "integer", "minimum": 0 },
+            "unchecked": { "type": "integer", "minimum": 0 },
+            "changed": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["signature", "was", "now", "detail"],
+                "properties": {
+                  "signature": { "type": "string" },
+                  "was": { "enum": ["ok", "failed", "unchecked", "absent"] },
+                  "now": { "enum": ["ok", "failed", "unchecked", "absent"] },
+                  "detail": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "artifacts": {
+          "description": "Whether the source still serves the identical artifact (same hash). An artifact that disappears or changes is an alert.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["total", "unchanged", "changed_or_missing"],
+          "properties": {
+            "total": { "type": "integer", "minimum": 0 },
+            "unchanged": { "type": "integer", "minimum": 0 },
+            "changed_or_missing": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "alerts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["level", "kind", "detail"],
+        "properties": {
+          "level": { "enum": ["info", "alert", "error"] },
+          "kind": { "type": "string" },
+          "detail": { "type": "string" }
+        }
+      }
+    },
+    "previous": {
+      "description": "Chaining: the previous cycle and the SHA-256 of its bytes. Proves that no cycle was rewritten.",
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": { "type": "string", "pattern": "^cycles/.+\\.json$" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    }
+  }
+}

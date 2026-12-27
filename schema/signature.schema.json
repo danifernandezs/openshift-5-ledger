@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/danifernandezs/openshift-5-ledger/blob/main/schema/signature.schema.json",
+  "title": "Red Hat signature over an OpenShift release image",
+  "description": "One file per signature in signatures/<hex>.json, written once; <hex> is the hexadecimal part of `id`. Never modified: later verifications are recorded in `cycles/`, and only when the result changes.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "id", "kind", "created_at", "subject", "key", "source", "first_check"],
+  "properties": {
+    "schema": { "const": "ledger.signature/v0", "description": "Format version of this record." },
+    "id": {
+      "description": "Hash of the signature itself (SHA-256 of its bytes exactly as Red Hat serves it). Identical signatures share the same id; the file name derives from it.",
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "kind": {
+      "description": "cosign: Sigstore signature (tag `sha256-<digest>.sig` on quay.io). gpg-atomic: OpenPGP `atomic container signature` (file `signature-1` on mirror.openshift.com).",
+      "enum": ["cosign", "gpg-atomic"]
+    },
+    "created_at": {
+      "description": "When it was signed ACCORDING TO RED HAT: cosign -> Rekor `integrated_at`; gpg-atomic -> creation time of the PGP signature packet. This is not when the ledger saw it (that is `source.first_seen_at`).",
+      "type": "string",
+      "format": "date-time"
+    },
+    "subject": {
+      "description": "What is signed: the release image for one architecture. `digest` is the essential part; the ledger derives the rest from the reference.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "digest", "reference", "version", "arch"],
+      "properties": {
+        "repository": { "description": "Repository of the signed image, e.g. `quay.io/openshift-release-dev/ocp-release`.", "type": "string", "pattern": "^[a-z0-9.-]+(/[a-z0-9._-]+)+$" },
+        "digest": { "description": "Hash of the signed manifest. If one byte of the image changes, this changes.", "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "reference": { "description": "How the signature names the image: by digest (`...@sha256:...`) or by tag (`...:5.0.6-x86_64`).", "type": "string" },
+        "version": { "description": "Release version (derived by the ledger).", "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "arch": { "description": "Architecture of the release image. The `-multi` index is not signed and has no signature records.", "enum": ["x86_64", "aarch64", "s390x", "ppc64le"] }
+      }
+    },
+    "key": {
+      "description": "Reference to the key by its `fingerprint` (see keys/<hex>.json). If the fingerprint does not match any known key, the signature is still a valid record and raises an alert: possible key rotation.",
+      "type": "string",
+      "pattern": "^(sha256:[0-9a-f]{64}|[0-9A-F]{40})$"
+    },
+    "source": {
+      "description": "Provenance: where the signature lives, who documents that location, how it was obtained and when it was first seen.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "location", "documented_by", "obtained_by", "first_seen_at"],
+      "properties": {
+        "type": { "description": "oci-tag: a tag in a container registry. https-file: a file served over HTTP.", "enum": ["oci-tag", "https-file"] },
+        "location": { "description": "Exact address: `quay.io/...:sha256-....sig` or URL.", "type": "string" },
+        "layer": { "description": "cosign only: index (from 0) of the layer of the `.sig` manifest carrying this signature. A `.sig` tag has one layer per signature.", "type": "integer", "minimum": 0 },
+        "documented_by": { "description": "Official documentation giving this location.", "type": "string" },
+        "obtained_by": { "description": "Retrieval method: `registry-v2-anonymous`, `curl`, ...", "type": "string" },
+        "first_seen_at": { "description": "When the ledger first saw it (ISO 8601 UTC).", "type": "string", "format": "date-time" },
+        "artifact": {
+          "description": "The raw artifact exactly as served, stored under artifacts/<hex>.json so it can be re-verified without depending on the source.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["sha256", "path"],
+          "properties": {
+            "sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+            "path": { "type": "string", "pattern": "^artifacts/[0-9a-f]{64}\\.json$" }
+          }
+        }
+      }
+    },
+    "transparency": {
+      "description": "cosign only: the receipt from Red Hat's transparency log (Rekor, private). Proves when the signature was integrated. `null` for gpg-atomic.",
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["log_id", "log_index", "integrated_at", "public"],
+      "properties": {
+        "log_id": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "log_index": { "type": "integer", "minimum": 0 },
+        "integrated_at": { "type": "string", "format": "date-time" },
+        "public": { "description": "false: not the public sigstore Rekor; cannot be checked online from outside Red Hat.", "type": "boolean" }
+      }
+    },
+    "first_check": {
+      "description": "First verification performed by the ledger. Subsequent ones go to `cycles/` and are only recorded if the result changes.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["at", "tool", "method", "ok"],
+      "properties": {
+        "at": { "type": "string", "format": "date-time" },
+        "tool": { "description": "Tool and version, e.g. `cosign v3.1.7`, `gpg 2.5.22`.", "type": "string" },
+        "method": { "description": "Exact command or procedure.", "type": "string" },
+        "ok": { "description": "true if the signature verifies with the referenced key over the signed digest.", "type": "boolean" },
+        "key_seen": { "description": "Key identifier reported by the tool (keyid, fingerprint), to cross-check against `key`.", "type": "string" },
+        "detail": { "description": "Relevant output, or the reason for `ok: false`.", "type": "string" }
+      }
+    }
+  }
+}

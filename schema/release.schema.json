@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/danifernandezs/openshift-5-ledger/blob/main/schema/release.schema.json",
+  "title": "OpenShift release for one architecture (DRAFT v0)",
+  "description": "One file per release x architecture in releases/<version>/<arch>.json, written once. It contains only IMMUTABLE FACTS about the release image (what is inside it). Signatures are NOT listed here: a signature can appear after the release was recorded (Red Hat back-fills signatures); signatures reference the release through `subject.version` and `subject.arch`. Format under design: do not rely on it as a contract yet.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "version", "arch", "release_image", "required_key", "image_references", "source"],
+  "properties": {
+    "schema": { "const": "ledger.release/v0", "description": "Format version of this record." },
+    "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+    "arch": { "enum": ["x86_64", "aarch64", "s390x", "ppc64le"] },
+    "release_image": {
+      "description": "The signed release image exactly as served by quay.io.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["repository", "tag", "digest", "created"],
+      "properties": {
+        "repository": { "type": "string" },
+        "tag": { "description": "There is no plain `5.0.6` tag: the release image exists per architecture.", "type": "string" },
+        "digest": { "description": "Manifest digest. This is what both the cosign signatures and the GPG atomic signature sign.", "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "created": { "description": "Build time from the image config (ISO 8601 UTC).", "type": "string", "format": "date-time" },
+        "config_digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+      }
+    },
+    "required_key": {
+      "description": "Key that the release itself REQUIRES from clusters in its ClusterImagePolicy (`0000_90_openshift-cluster-image-policy.yaml`). Reference by fingerprint to keys/. If a new release requires a different one, that is the rotation signal.",
+      "type": "string",
+      "pattern": "^(sha256:[0-9a-f]{64}|[0-9A-F]{40})$"
+    },
+    "image_references": {
+      "description": "Complete list of images composing the release (`release-manifests/image-references`, inside the signed image). This is why they need no signature of their own: they are covered by the release signature.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["count", "file_sha256", "images"],
+      "properties": {
+        "count": { "type": "integer", "minimum": 0 },
+        "file_sha256": { "description": "SHA-256 of the image-references file as it sits in the layer.", "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+        "images": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "repository", "digest"],
+            "properties": {
+              "name": { "description": "Component name in the ImageStream, e.g. `cli`, `kube-apiserver`, `machine-config-operator`.", "type": "string" },
+              "repository": { "type": "string" },
+              "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" }
+            }
+          }
+        }
+      }
+    },
+    "release_metadata": {
+      "description": "`release-manifests/release-metadata`: versions it upgrades from, and errata.",
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "previous": { "type": "array", "items": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" } },
+        "errata_url": { "type": "string" }
+      }
+    },
+    "source": {
+      "description": "Provenance: how it was obtained and from which layer.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["documented_by", "obtained_by", "first_seen_at", "layer"],
+      "properties": {
+        "documented_by": { "type": "string" },
+        "obtained_by": { "description": "e.g. `registry-v2-anonymous: manifest + release-manifests layer`.", "type": "string" },
+        "first_seen_at": { "type": "string", "format": "date-time" },
+        "layer": {
+          "description": "The image layer carrying `release-manifests/` (~2 MB). Downloaded ONCE per digest; never needed again.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["digest", "size"],
+          "properties": {
+            "digest": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+            "size": { "type": "integer", "minimum": 0 }
+          }
+        }
+      }
+    }
+  }
+}

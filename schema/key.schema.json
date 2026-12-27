@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/danifernandezs/openshift-5-ledger/blob/main/schema/key.schema.json",
+  "title": "Signing key used by Red Hat for OpenShift releases",
+  "description": "One file per key in keys/<hex>.json, written once. <hex> is the lowercase fingerprint without its prefix. Signatures and releases reference the key by its `fingerprint`; the public key material itself is never copied into them.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "fingerprint", "format", "public_key", "published_by", "first_seen", "roles"],
+  "properties": {
+    "schema": { "const": "ledger.key/v0", "description": "Format version of this record." },
+    "fingerprint": {
+      "description": "Hash of the public key. cosign keys: SHA-256 of the DER-encoded SubjectPublicKeyInfo, `sha256:<64 hex>`. OpenPGP keys: the 40-hex fingerprint in UPPERCASE, no spaces. This is the identifier of the key.",
+      "type": "string",
+      "pattern": "^(sha256:[0-9a-f]{64}|[0-9A-F]{40})$"
+    },
+    "format": {
+      "description": "cosign-public-key: PEM `-----BEGIN PUBLIC KEY-----`. pgp-public-key: ASCII-armored block `-----BEGIN PGP PUBLIC KEY BLOCK-----`.",
+      "enum": ["cosign-public-key", "pgp-public-key"]
+    },
+    "algorithm": { "description": "Algorithm and size, e.g. `rsa-4096`.", "type": "string" },
+    "public_key": { "description": "The public key exactly as obtained (PEM or ASCII-armored), never rewritten.", "type": "string" },
+    "key_id": { "description": "OpenPGP only: 16-hex uppercase keyid (last 16 characters of the fingerprint). Red Hat names its key file after the last 8.", "type": "string", "pattern": "^[0-9A-F]{16}$" },
+    "published_by": {
+      "description": "Where Red Hat publishes this key and how the ledger got to it.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["documented_by", "location", "obtained_by"],
+      "properties": {
+        "documented_by": { "description": "Official documentation or object stating that the key lives there (URL or description).", "type": "string" },
+        "location": { "description": "Where it lives: a URL, or a path inside the release image.", "type": "string" },
+        "obtained_by": { "description": "How it was obtained (method/command).", "type": "string" },
+        "discovered_by": { "description": "How the location was derived without knowing it beforehand (e.g. `gpg --list-packets` -> keyid).", "type": "string" }
+      }
+    },
+    "first_seen": {
+      "description": "First time the ledger saw this key in use.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["at", "in"],
+      "properties": {
+        "at": { "description": "ISO 8601 UTC instant.", "type": "string", "format": "date-time" },
+        "in": { "description": "Where it was seen, e.g. `release 5.0.6/x86_64` or `signature sha256:...`.", "type": "string" },
+        "signature": { "description": "Id of the signature (or release) that used it first.", "type": "string" }
+      }
+    },
+    "roles": {
+      "description": "What Red Hat uses it for. Extended by adding new records (e.g. a later signature), never by editing this one.",
+      "type": "array",
+      "minItems": 1,
+      "items": { "enum": ["required-by-cluster-image-policy", "cosign-signer", "gpg-atomic-signer", "binaries-signer", "unknown"] }
+    },
+    "notes": { "description": "Anything known (or not) about its purpose, rotation, etc.", "type": "string" }
+  }
+}
