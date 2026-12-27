@@ -1,0 +1,7 @@
+# Everything in this repo is text (JSON/Markdown): always LF line endings, on every system.
+* text=auto eol=lf
+*.json text eol=lf
+*.md text eol=lf
+
+# Raw signature artifacts must be preserved byte for byte.
+artifacts/** -text
