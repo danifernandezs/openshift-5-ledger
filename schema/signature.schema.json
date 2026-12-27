@@ -31,7 +31,7 @@
         "repository": { "description": "Repository of the signed image, e.g. `quay.io/openshift-release-dev/ocp-release`.", "type": "string", "pattern": "^[a-z0-9.-]+(/[a-z0-9._-]+)+$" },
         "digest": { "description": "Hash of the signed manifest. If one byte of the image changes, this changes.", "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
         "reference": { "description": "How the signature names the image: by digest (`...@sha256:...`) or by tag (`...:5.0.6-x86_64`).", "type": "string" },
-        "version": { "description": "Release version (derived by the ledger).", "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" },
+        "version": { "description": "Release version (derived by the ledger); pre-releases such as 5.0.0-ec.4 are allowed.", "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+(-[0-9A-Za-z.-]+)?$" },
         "arch": { "description": "Architecture of the release image. The `-multi` index is not signed and has no signature records.", "enum": ["x86_64", "aarch64", "s390x", "ppc64le"] }
       }
     },
