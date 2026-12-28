@@ -53,7 +53,17 @@
         "obtained_by": { "description": "Retrieval method: `registry-v2-anonymous`, `curl`, ...", "type": "string" },
         "first_seen_at": { "description": "When the ledger first saw it (ISO 8601 UTC).", "type": "string", "format": "date-time" },
         "artifact": {
-          "description": "The raw artifact exactly as served, stored under artifacts/<hex>.json so it can be re-verified without depending on the source.",
+          "description": "The raw artifact exactly as Red Hat served it, stored under artifacts/<hex>.json as an envelope {sha256, source, content_type, obtained_at, bytes_base64}; <hex> and sha256 are the hash of the original bytes, so decoding bytes_base64 reproduces them bit for bit. For cosign: the `.sig` manifest. For gpg-atomic: the `signature-1` file.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["sha256", "path"],
+          "properties": {
+            "sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+            "path": { "type": "string", "pattern": "^artifacts/[0-9a-f]{64}\\.json$" }
+          }
+        },
+        "payload_artifact": {
+          "description": "cosign only: the layer blob of the `.sig` manifest that this signature signs (the SimpleSigning JSON with the identity and the signed digest), stored with the same envelope. Together with `artifact` it allows re-verifying the signature offline.",
           "type": "object",
           "additionalProperties": false,
           "required": ["sha256", "path"],
