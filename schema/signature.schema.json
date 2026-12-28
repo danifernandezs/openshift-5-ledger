@@ -48,7 +48,8 @@
       "properties": {
         "type": { "description": "oci-tag: a tag in a container registry. https-file: a file served over HTTP.", "enum": ["oci-tag", "https-file"] },
         "location": { "description": "Exact address: `quay.io/...:sha256-....sig` or URL.", "type": "string" },
-        "layer": { "description": "cosign only: index (from 0) of the layer of the `.sig` manifest carrying this signature. A `.sig` tag has one layer per signature.", "type": "integer", "minimum": 0 },
+        "layer": { "description": "cosign only: index (from 0) of the first layer of the `.sig` manifest carrying this signature. A `.sig` tag has one layer per listed signature.", "type": "integer", "minimum": 0 },
+        "layers": { "description": "cosign only: indexes of every layer carrying this exact signature. Longer than one element when upstream lists the same signature more than once (observed in 5.0.0: each signature listed twice).", "type": "array", "minItems": 1, "items": { "type": "integer", "minimum": 0 } },
         "documented_by": { "description": "Official documentation giving this location.", "type": "string" },
         "obtained_by": { "description": "Retrieval method: `registry-v2-anonymous`, `curl`, ...", "type": "string" },
         "first_seen_at": { "description": "When the ledger first saw it (ISO 8601 UTC).", "type": "string", "format": "date-time" },
