@@ -1,0 +1,8 @@
+{
+  "schema": "ledger.artifact/v0",
+  "sha256": "sha256:5ee9544726e96f99fae849cc2a717185967fe826d9b336d65f5733cbd6dbd631",
+  "source": "quay.io/openshift-release-dev/ocp-release:sha256-30489c24feeb07ade3f7e4b0139225780828bbc5473446ed2e055c95d3cdc2ea.sig layer 3",
+  "content_type": "application/json",
+  "obtained_at": "2026-12-28T16:19:16Z",
+  "bytes_base64": "eyJjcml0aWNhbCI6eyJpZGVudGl0eSI6eyJkb2NrZXItcmVmZXJlbmNlIjoicXVheS5pby9vcGVuc2hpZnQtcmVsZWFzZS1kZXYvb2NwLXJlbGVhc2U6NS4wLjAtYWFyY2g2NCJ9LCJpbWFnZSI6eyJkb2NrZXItbWFuaWZlc3QtZGlnZXN0Ijoic2hhMjU2OjMwNDg5YzI0ZmVlYjA3YWRlM2Y3ZTRiMDEzOTIyNTc4MDgyOGJiYzU0NzM0NDZlZDJlMDU1Yzk1ZDNjZGMyZWEifSwidHlwZSI6ImNvc2lnbiBjb250YWluZXIgaW1hZ2Ugc2lnbmF0dXJlIn0sIm9wdGlvbmFsIjpudWxsfQ=="
+}

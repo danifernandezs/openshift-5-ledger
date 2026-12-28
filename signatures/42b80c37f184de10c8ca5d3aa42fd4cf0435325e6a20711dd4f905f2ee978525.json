@@ -1,0 +1,33 @@
+{
+  "schema": "ledger.signature/v0",
+  "id": "sha256:42b80c37f184de10c8ca5d3aa42fd4cf0435325e6a20711dd4f905f2ee978525",
+  "kind": "gpg-atomic",
+  "created_at": "2026-11-05T05:55:47Z",
+  "subject": {
+    "repository": "quay.io/openshift-release-dev/ocp-release",
+    "digest": "sha256:a43b861d912fad275f7c1c76cae38c2b5a33f4f1245807b376fe59707d3ef98a",
+    "reference": "quay.io/openshift-release-dev/ocp-release:5.0.1-x86_64",
+    "version": "5.0.1",
+    "arch": "x86_64"
+  },
+  "key": "567E347AD0044ADE55BA8A5F199E2F91FD431D51",
+  "source": {
+    "type": "https-file",
+    "location": "https://mirror.openshift.com/pub/openshift-v4/signatures/openshift-release-dev/ocp-release/sha256=a43b861d912fad275f7c1c76cae38c2b5a33f4f1245807b376fe59707d3ef98a/signature-1",
+    "documented_by": "OpenShift documentation (docs.okd.io, Verifying image signatures with skopeo): signature-1 of each release image digest",
+    "obtained_by": "HTTP GET",
+    "first_seen_at": "2026-12-28T16:21:09Z",
+    "artifact": {
+      "sha256": "sha256:42b80c37f184de10c8ca5d3aa42fd4cf0435325e6a20711dd4f905f2ee978525",
+      "path": "artifacts/42b80c37f184de10c8ca5d3aa42fd4cf0435325e6a20711dd4f905f2ee978525.json"
+    }
+  },
+  "transparency": null,
+  "first_check": {
+    "at": "2026-12-28T16:21:15Z",
+    "tool": "gpg gpg (GnuPG) 2.4.7",
+    "method": "gpg --decrypt signature-1 with 567E347AD0044ADE55BA8A5F199E2F91FD431D51",
+    "ok": true,
+    "key_seen": "199E2F91FD431D51"
+  }
+}

@@ -1,0 +1,1412 @@
+{
+  "schema": "ledger.release/v0",
+  "version": "5.0.1",
+  "arch": "aarch64",
+  "release_image": {
+    "repository": "quay.io/openshift-release-dev/ocp-release",
+    "tag": "5.0.1-aarch64",
+    "digest": "sha256:85501dcf8e8eca0c50fbe806f3352900f817aa65f4a68cf7a6bbbae627be4621",
+    "created": "2026-11-04T21:33:56Z",
+    "config_digest": "sha256:81b2f7b5d758d3ce74c7e82b2be3b5fd100c58358170539cc394e2cf839d382e"
+  },
+  "required_key": "sha256:ba9d26350d78893a20f337e2153a113108bfcf064085afaee60d446e63405576",
+  "image_references": {
+    "count": 196,
+    "file_sha256": "sha256:08ec1e9c393435dfd4b65d1eed94982e0a821fb582a6d14a181f4fdf56f77fd5",
+    "images": [
+      {
+        "name": "agent-installer-api-server",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:f7b956e162b7229c37081b581ccce8b4ad54825d9e42f58cf579a73157ccd9e5",
+        "source_location": "https://github.com/openshift/assisted-service",
+        "commit_id": "25f92c67e44fd08c5f282664cdd569bb8a0f63aa"
+      },
+      {
+        "name": "agent-installer-csr-approver",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:d35633510685c01e0ad84793468fe7e4e1b059e8507ff8e97a1d4e89f13007bd",
+        "source_location": "https://github.com/openshift/assisted-installer",
+        "commit_id": "cff7ab8663f5e64e86279ef45973f7967e2a2b07"
+      },
+      {
+        "name": "agent-installer-node-agent",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:3a10a926b11449c4ae9099d4f9cfc3c4d08979d48d804db7d294554e0f0c21be",
+        "source_location": "https://github.com/openshift/assisted-installer-agent",
+        "commit_id": "a75a7c931350d762396c5c7578246b841d9ffaff"
+      },
+      {
+        "name": "agent-installer-orchestrator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:0a9027acc2dbcb935ee4e67f36a19cf5d6a0af5ad71c3803b92c26c410f7d9d7",
+        "source_location": "https://github.com/openshift/assisted-installer",
+        "commit_id": "cff7ab8663f5e64e86279ef45973f7967e2a2b07"
+      },
+      {
+        "name": "agent-installer-utils",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:daa160862d6a9ec3fd8358cda1be2a1e33c81ed328e030287065e4b429019751",
+        "source_location": "https://github.com/openshift/agent-installer-utils",
+        "commit_id": "449d4e9e9d2f08330d2d31ad80517caf990652c3"
+      },
+      {
+        "name": "agentic-skills",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:dfa95dd1951104c90464d20d7a35888b96e67f0f318a1b3399f96cdc0af8bc62",
+        "source_location": "https://github.com/openshift/agentic-skills",
+        "commit_id": "b199bef90aa2f1c5f307a302783e3c8cae26517e"
+      },
+      {
+        "name": "apiserver-network-proxy",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:07c4f935dc81130cd2117325947c556bf598d3a0694ce6cd1940c4c3cce78909",
+        "source_location": "https://github.com/openshift/apiserver-network-proxy",
+        "commit_id": "d6ec9243d24050d7d7ad7f939e45f821171f000e"
+      },
+      {
+        "name": "aws-cloud-controller-manager",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:c12f83819ca7a03dd8029c14ccc079bfc8220f0c4d97e200a43a179cbe048cc1",
+        "source_location": "https://github.com/openshift/cloud-provider-aws",
+        "commit_id": "278e8c07a72a50e7d3f28fc743c38c64f008f5aa"
+      },
+      {
+        "name": "aws-cluster-api-controllers",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:41d3055ecb67214ea1793448a7f3a9148352d8df34941b7607d7689cc64d50dc",
+        "source_location": "https://github.com/openshift/cluster-api-provider-aws",
+        "commit_id": "812216c630c78dcc9d8d104d6d15366d7271ff59"
+      },
+      {
+        "name": "aws-ebs-csi-driver",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:97681b81f52a220d80298579a4e833b4b5e6f9c197a5d741e8bd997561029c3d",
+        "source_location": "https://github.com/openshift/aws-ebs-csi-driver",
+        "commit_id": "82257735dc9552a20b4e48ab86fa3963cf4e3b04"
+      },
+      {
+        "name": "aws-ebs-csi-driver-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:7613dab4dad37b26e5ebd3f752a559707c1bb64c118184c179ab289a9b9e38ab",
+        "source_location": "https://github.com/openshift/csi-operator",
+        "commit_id": "3974a8b545f06a7f18f442cdcf472b69475d83ad"
+      },
+      {
+        "name": "aws-karpenter-provider-aws",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:757dbbd29134f6bd0a5df31bb3f89590c4affe6bf1717c9fb2ece45675ff1d8a",
+        "source_location": "https://github.com/openshift/aws-karpenter-provider-aws",
+        "commit_id": "d8ba4583eda5714f006524d6c05390d55842f830"
+      },
+      {
+        "name": "aws-kms-encryption-provider",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:21e06d241e8ec71a893ceb889156690b73e134484a90ac11d8d1a0e34cc00681",
+        "source_location": "https://github.com/openshift/aws-encryption-provider",
+        "commit_id": "9b18930d2db9521a08faa7165488bdcf6482b9cf"
+      },
+      {
+        "name": "aws-machine-controllers",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:8ff68fe225284d42d49a95f0b0e1109ba9625d08c79f1db19ecd0486842d716c",
+        "source_location": "https://github.com/openshift/machine-api-provider-aws",
+        "commit_id": "791ca0f9584cd7c170e545528e5588238bbe77cd"
+      },
+      {
+        "name": "aws-node-termination-handler",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:3125440d70225ae7ba302e7f013cbacfd9e0b145a299b7816dc8cc49feafbba2",
+        "source_location": "https://github.com/openshift/aws-node-termination-handler",
+        "commit_id": "ed93e0e393ab94fb8286bc0da9f98918d20475a3"
+      },
+      {
+        "name": "aws-pod-identity-webhook",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:51c3bf6fcdb463950d7eaafb58c0441e704ec8f3979cf924d1844cd1a16539af",
+        "source_location": "https://github.com/openshift/aws-pod-identity-webhook",
+        "commit_id": "0d33a4596e2a22d188fe74c4a6497c37c2528c1f"
+      },
+      {
+        "name": "azure-cloud-controller-manager",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:8a4f4b1e14790483b4d8b782c59e33792432d2d5a607a44c3cba582ddc9d70da",
+        "source_location": "https://github.com/openshift/cloud-provider-azure",
+        "commit_id": "95f0a12ce3f7f3770d099d3610a376f06cc713df"
+      },
+      {
+        "name": "azure-cloud-node-manager",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:a33cb47e9f2b472d4d087b444394939ca32e583e74ff509203ca15cd7812a4ec",
+        "source_location": "https://github.com/openshift/cloud-provider-azure",
+        "commit_id": "95f0a12ce3f7f3770d099d3610a376f06cc713df"
+      },
+      {
+        "name": "azure-cluster-api-controllers",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:7bcbe973fd8551c8431270b88fbecb1c944e7dc925beaec1f6e535f3b5ea1d5a",
+        "source_location": "https://github.com/openshift/cluster-api-provider-azure",
+        "commit_id": "cbd7a43d41087a875642be71ad33ecf48e74ac7e"
+      },
+      {
+        "name": "azure-disk-csi-driver",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:8a64678ee36f04496c76b1555531fce468255ca99910a5a8685bb96bec800a85",
+        "source_location": "https://github.com/openshift/azure-disk-csi-driver",
+        "commit_id": "64091ea10ac93fd62b83c63b4b7379063aca9058"
+      },
+      {
+        "name": "azure-disk-csi-driver-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:41d83985fdc9d6d75175759fb4372899fc6c7993c3b14697dbbc9fa1ae65fcea",
+        "source_location": "https://github.com/openshift/csi-operator",
+        "commit_id": "3974a8b545f06a7f18f442cdcf472b69475d83ad"
+      },
+      {
+        "name": "azure-file-csi-driver",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:dc5bea5387e57dee1637af730c8430ecd808d8464fd9eac0425303862ca227f8",
+        "source_location": "https://github.com/openshift/azure-file-csi-driver",
+        "commit_id": "9719f03e539db9b122ce1cdde47f75f205a82750"
+      },
+      {
+        "name": "azure-file-csi-driver-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:c4cd5cf73a1949f1198d9d48efceac1e1aff854b8da1b6a4203775ffd6b624e1",
+        "source_location": "https://github.com/openshift/csi-operator",
+        "commit_id": "3974a8b545f06a7f18f442cdcf472b69475d83ad"
+      },
+      {
+        "name": "azure-kms-encryption-provider",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:3295aa331960bf71fd8466c64ad20b979c57c483993cb536f0c31e09fc9f5c29",
+        "source_location": "https://github.com/openshift/azure-kubernetes-kms",
+        "commit_id": "9bc8029d8fd9360d18053884db1b806db7defbb2"
+      },
+      {
+        "name": "azure-machine-controllers",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:5266f663cd790c65ea89dbc0525e14ca899fb06a8bf72be9f31bdbf03d4409e2",
+        "source_location": "https://github.com/openshift/machine-api-provider-azure",
+        "commit_id": "4ff6c6b8730c1253918f1f5261b9c12cab2e5903"
+      },
+      {
+        "name": "azure-service-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:4e89621292e0975f8202a4875673cb9e2fb9147b311b6d155d5a84f3e2835d78",
+        "source_location": "https://github.com/openshift/azure-service-operator",
+        "commit_id": "26f483f05301e430d384053862923c40864e755e"
+      },
+      {
+        "name": "azure-workload-identity-webhook",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:3d8b522a8d57f75e2e0fb3830ae09781d92a9d3e8ac39ad28ce086552472119a",
+        "source_location": "https://github.com/openshift/azure-workload-identity",
+        "commit_id": "374345793cac5c9ed3323ba6b91934eae5fa0b41"
+      },
+      {
+        "name": "baremetal-cluster-api-controllers",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:4e03a1f08efcd8c302ff72ee4d73f3420ea74c88c72a1de503bfab87e14963ab",
+        "source_location": "https://github.com/openshift/cluster-api-provider-metal3",
+        "commit_id": "75697aee19c7210714bf9c93cb7dc17da585cb3f"
+      },
+      {
+        "name": "baremetal-installer",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:79553dd3105c2d631cf380a50b24dcb4b77024e055feaf9b1d30430fc7b10c9f",
+        "source_location": "https://github.com/openshift/installer",
+        "commit_id": "8647f26b2920740cea868af125a419d483a277b0"
+      },
+      {
+        "name": "baremetal-machine-controllers",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:2f26b05231a9d10efdabe4f8ed508ff8595e1e52d403189490446c76b1c73185",
+        "source_location": "https://github.com/openshift/cluster-api-provider-baremetal",
+        "commit_id": "7f3bfffd7b7703cd601dbf83f6bfc56a190d017d"
+      },
+      {
+        "name": "baremetal-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:c721a3a0561d18f16e311bcccb49db574375ea624dc38dab892eaaaeda981932",
+        "source_location": "https://github.com/openshift/baremetal-operator",
+        "commit_id": "34bbeb376836bf01793d4e70d29065d619ebcaa1"
+      },
+      {
+        "name": "baremetal-runtimecfg",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:a5a2670c449a9eb78831d7371212a3c80ebd32ea73cdb3877a11100423dea970",
+        "source_location": "https://github.com/openshift/baremetal-runtimecfg",
+        "commit_id": "3cde69071d3f6d5f2bc79b1cb55e5394021fcbb8"
+      },
+      {
+        "name": "cli",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:75f7297f8a127df45fc37e693ca8d661e7a065616c90fe7ccd0e5f4767e205b9",
+        "source_location": "https://github.com/openshift/oc",
+        "commit_id": "4b0a124d300cef187037bda6f1b04caa69ab8b62"
+      },
+      {
+        "name": "cli-artifacts",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:94b678281782d4f9d88ad2da67841ed05dc422b27fd686784f2ecade6a980acb",
+        "source_location": "https://github.com/openshift/oc",
+        "commit_id": "4b0a124d300cef187037bda6f1b04caa69ab8b62"
+      },
+      {
+        "name": "cloud-credential-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:2e2d55461ebb5c30789058c45ec5df7aec4a5617c4199eccd7e3590d90c1f61e",
+        "source_location": "https://github.com/openshift/cloud-credential-operator",
+        "commit_id": "b187feee66f4ce0f992059b21a97a2ae88e4cdd9"
+      },
+      {
+        "name": "cloud-network-config-controller",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:fd45c8b1556699c1a42fba33284fedf0986508073edbe5a0146660e68637dc34",
+        "source_location": "https://github.com/openshift/cloud-network-config-controller",
+        "commit_id": "7afccf2d78f6cb5dd3181de1588c5063bd995d7d"
+      },
+      {
+        "name": "cluster-authentication-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:20e480d79a41e5007cebbbae61b8cb56aa9b8446ba4106737d8cd5d7246007e4",
+        "source_location": "https://github.com/openshift/cluster-authentication-operator",
+        "commit_id": "5236c5de287346c54131d57fd359b5b4e6aa8f7a"
+      },
+      {
+        "name": "cluster-autoscaler",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:3d8b4ffeec9d36102f1a59cf33a3f1cea0f407f360f29c8b9502711832802808",
+        "source_location": "https://github.com/openshift/kubernetes-autoscaler",
+        "commit_id": "f393f54229e6c3ae74c35ae72012af92d31c03d3"
+      },
+      {
+        "name": "cluster-autoscaler-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:7642c28101264bc2257c2f82a5405736e7f725a4fdbaf2b2737d30a3dff20bbc",
+        "source_location": "https://github.com/openshift/cluster-autoscaler-operator",
+        "commit_id": "e48fe1179ad671757b5a40688e2d125c1f326e8b"
+      },
+      {
+        "name": "cluster-baremetal-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:300029a9da629e40d7371e463f6c9d178cf3350e58a116dde4b9ae846817fcf0",
+        "source_location": "https://github.com/openshift/cluster-baremetal-operator",
+        "commit_id": "20369c92cc64521d6937e926d85791fac5dd505a"
+      },
+      {
+        "name": "cluster-bootstrap",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:05e8028535cc8b1b261cca9e08ec3e7fd99bf22b7d28d698704fc822cf5ae9ed",
+        "source_location": "https://github.com/openshift/cluster-bootstrap",
+        "commit_id": "ab74989bad5e19d8e137b2175decf4c5b4c1ae22"
+      },
+      {
+        "name": "cluster-capi-controllers",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:24c4ac55e3e67da65c8f1a418a1bdaef37fc9e40923a4cc72ed0bbdd92facb71",
+        "source_location": "https://github.com/openshift/cluster-api",
+        "commit_id": "6f2e5dcc9e83873e25772fa7c7e10e99b696bb0d"
+      },
+      {
+        "name": "cluster-capi-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:c426321ad103b79b546b500a44944c9faa0fe28e3c811c186523ac3622e8537a",
+        "source_location": "https://github.com/openshift/cluster-capi-operator",
+        "commit_id": "0d06adb94113a8f9bc76b754ae6e906d4020a9d6"
+      },
+      {
+        "name": "cluster-cloud-controller-manager-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:474caa61270e5d8103812242b515078ab8e0294e28a97dac926ef5b315dd11e2",
+        "source_location": "https://github.com/openshift/cluster-cloud-controller-manager-operator",
+        "commit_id": "0da197f80d941f537331f173bc7613d6729a2767"
+      },
+      {
+        "name": "cluster-config-api",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:98a9a30f3323a3880b3d34f1d503dab09ed9de7939b8ceb3ef385c7822d0932a",
+        "source_location": "https://github.com/openshift/api",
+        "commit_id": "70586205d5fa77e2a47a0373d1ea712c9a3e0b6a"
+      },
+      {
+        "name": "cluster-config-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:c5c1ad3e6e55e9611f247bd956944e8dc61c12ac565da57b11b111bf7edcdc50",
+        "source_location": "https://github.com/openshift/cluster-config-operator",
+        "commit_id": "66aaee528a6fa29463046e0af51336bb405b8fb8"
+      },
+      {
+        "name": "cluster-control-plane-machine-set-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:53bc1195a87508108d94b0840e120841ff4d7880dad68025733bbd7050bf9412",
+        "source_location": "https://github.com/openshift/cluster-control-plane-machine-set-operator",
+        "commit_id": "c00cf58dd81954ca100757f6a2d2af8d84770fd5"
+      },
+      {
+        "name": "cluster-csi-snapshot-controller-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:6348daedefc3283726517a47fb705eeb053f43021dd88b9bb14e7d3a9f8bed79",
+        "source_location": "https://github.com/openshift/cluster-csi-snapshot-controller-operator",
+        "commit_id": "6b40834f1fa1430c458734d396b39775f1232647"
+      },
+      {
+        "name": "cluster-dns-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:44beb4b4f7ae9cf0af3fc7b3af131df14d83160c2acc41bfd3bc292b85c8b6ea",
+        "source_location": "https://github.com/openshift/cluster-dns-operator",
+        "commit_id": "c0ed09e329e9001629518604a58205e3fbe8284a"
+      },
+      {
+        "name": "cluster-etcd-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:49e467c3afbc139907f25c357fb01e9d539e25f91868085244e83255acdb9dcd",
+        "source_location": "https://github.com/openshift/cluster-etcd-operator",
+        "commit_id": "dc770522d0076e02bc454d4f53f4c3f8f9e2f0d6"
+      },
+      {
+        "name": "cluster-image-registry-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:9e8fe4125adfafc2d0201f0af109e71adf90545021e22b0c18536a62a38f72ec",
+        "source_location": "https://github.com/openshift/cluster-image-registry-operator",
+        "commit_id": "8135895ad26c69d538fb972767350397b479a647"
+      },
+      {
+        "name": "cluster-ingress-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:835faec32c9c702ac1da04450e127b922ef0e3cfef0411e43f034f6a21d49e1f",
+        "source_location": "https://github.com/openshift/cluster-ingress-operator",
+        "commit_id": "84c07fda5ef3a362e894245f3634ff57cc9f0871"
+      },
+      {
+        "name": "cluster-kube-apiserver-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:1ae5ea2fb763b2c68c93532c8302bd2c20a54925418b029251b7e83dc6091ffa",
+        "source_location": "https://github.com/openshift/cluster-kube-apiserver-operator",
+        "commit_id": "ec33ea1e2bde9b77b29f12a450bb548980cb5e3d"
+      },
+      {
+        "name": "cluster-kube-controller-manager-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:5d18f35d8fbf234d3fb019bd23abed004574eceb8ee0bc7aae23092d349faf10",
+        "source_location": "https://github.com/openshift/cluster-kube-controller-manager-operator",
+        "commit_id": "1ee372e7019b41fbcb4c64323142c4a06bf266d0"
+      },
+      {
+        "name": "cluster-kube-scheduler-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:3c7e3c185700eaea46f7fd179cb24ee599ab32bce84e2020c9bf60172b3a3df1",
+        "source_location": "https://github.com/openshift/cluster-kube-scheduler-operator",
+        "commit_id": "e0d271fceb3727138177e017f860a8ff79738bb3"
+      },
+      {
+        "name": "cluster-kube-storage-version-migrator-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:09769c1a40837894589b6d4bd2c2a17bdb4290ca15291879b25f8eb4c5c8caa9",
+        "source_location": "https://github.com/openshift/cluster-kube-storage-version-migrator-operator",
+        "commit_id": "01d7a12d27c2b52c6ece97ec0b60c71fe0e493d3"
+      },
+      {
+        "name": "cluster-machine-approver",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:2ff6f8d6d268793a2bb30b5e229405028135d1b4845532f3a93a287e660790b8",
+        "source_location": "https://github.com/openshift/cluster-machine-approver",
+        "commit_id": "c7596728b89d7a11750e668f8d8c801f559dfc8f"
+      },
+      {
+        "name": "cluster-monitoring-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:e47e57e899d679ae01771f82958e2e1343b2784381029eebd7241a084e686aec",
+        "source_location": "https://github.com/openshift/cluster-monitoring-operator",
+        "commit_id": "fdd81d5b65b7f83dd3709dffa7f91845765a1369"
+      },
+      {
+        "name": "cluster-network-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:341c6a07132d42bad39a213ad5006f6e37223adf3d3e27729641e88dffc81735",
+        "source_location": "https://github.com/openshift/cluster-network-operator",
+        "commit_id": "df46ddbcc728f5c8372726725f38bc289f4562a0"
+      },
+      {
+        "name": "cluster-node-tuning-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:1bb91e1d7a57ec9f9a4f9f189ac30f6209597d2c620d5e404627674cde6e8ec0",
+        "source_location": "https://github.com/openshift/cluster-node-tuning-operator",
+        "commit_id": "9e8095860b2d30a6846c084e01fb2dd40335cefe"
+      },
+      {
+        "name": "cluster-olm-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:348fe64b94e71c1dcad7fdcd6bc9699f3b4388068a0d5ea298dd25198ca07cd7",
+        "source_location": "https://github.com/openshift/cluster-olm-operator",
+        "commit_id": "228ec940921e4443b2724ef512c0d211d4a38ba7"
+      },
+      {
+        "name": "cluster-openshift-apiserver-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:e65b2f03e484bfed52d9995992afbf65082f9cfafa0a06548628139753943998",
+        "source_location": "https://github.com/openshift/cluster-openshift-apiserver-operator",
+        "commit_id": "02e1e59df526cb1e298220dbb5568e9761f37895"
+      },
+      {
+        "name": "cluster-openshift-controller-manager-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:e22aa86488868bee0651d1b9f9636404e72be913336e0ea25f5d382828fa75f2",
+        "source_location": "https://github.com/openshift/cluster-openshift-controller-manager-operator",
+        "commit_id": "8da2f1fcb1e76e8b1b97b16ca7bbfa7116287eb8"
+      },
+      {
+        "name": "cluster-policy-controller",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:5957be8ceb59838ccbedadaf6785f7ab8fd960a2c9c9eee407707a177d51b637",
+        "source_location": "https://github.com/openshift/cluster-policy-controller",
+        "commit_id": "469bbf211d35eee0df4422bda7e9e600b080f0f2"
+      },
+      {
+        "name": "cluster-samples-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:de105469b8d36ae49b4d039d007da32ad711ebd2ece535cd28c28519d2a33c0d",
+        "source_location": "https://github.com/openshift/cluster-samples-operator",
+        "commit_id": "31957be9209cc65985755229b4e1849d255bdd4a"
+      },
+      {
+        "name": "cluster-storage-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:bf46013f998fefb0b011622a9b9596e5be8346d789634c57c08803beddf98f7b",
+        "source_location": "https://github.com/openshift/cluster-storage-operator",
+        "commit_id": "e7c64303284066d2595be06f7f01502bed12af24"
+      },
+      {
+        "name": "cluster-update-console-plugin",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:126dad25a76daf1d9feb8441ef5fe3787cf3b0672c45a92467d7eaa76c7e59d4",
+        "source_location": "https://github.com/openshift/cluster-update-console-plugin",
+        "commit_id": "24012dd6f536b46e071aa6ebde841abed5a4d3eb"
+      },
+      {
+        "name": "cluster-update-keys",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:cc1f838a8dd9d63cc63a6c575cec9e540c691170b64b69a75c69148985907d0a",
+        "source_location": "https://github.com/openshift/cluster-update-keys",
+        "commit_id": "9607604d35acee234051bd0da8a14321b4edd38e"
+      },
+      {
+        "name": "cluster-version-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:f1ae401ab06bf50289b3d885cbb438099675e3f15f85a5171783d8a6aba15ffa",
+        "source_location": "https://github.com/openshift/cluster-version-operator",
+        "commit_id": "1749df0facdbe5a8c9661321a67d3a9a902cf202"
+      },
+      {
+        "name": "configmap-reloader",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:9f3c835835fa0998ce1d16fe40d44b6c6bdf5ddfcdae180f83f84b4b9733ca9c",
+        "source_location": "https://github.com/openshift/configmap-reload",
+        "commit_id": "4e585cf9bb144a6a1e58004abb33e5bbcc9594e8"
+      },
+      {
+        "name": "console",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:7de0b6a0b1776bdbb373c34919ba759909e4ba584b14e073c38b7ecaf7927488",
+        "source_location": "https://github.com/openshift/console",
+        "commit_id": "cd1bc62bae95d735e7295c81a068bef991ec340a"
+      },
+      {
+        "name": "console-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:9c5680d71d58ab0531611cc1d20d2b244ddef6beb8fb7463498012dbd4743e0f",
+        "source_location": "https://github.com/openshift/console-operator",
+        "commit_id": "be6cdf0e0dbdc6c1ebf8883d51439b55bc282c78"
+      },
+      {
+        "name": "container-networking-plugins",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:42d05f38d6735a9ff05dbf8931ba6dbd6bde91430d2885501d4766d1aa7cb74f",
+        "source_location": "https://github.com/openshift/containernetworking-plugins",
+        "commit_id": "23278182eec51396cca07cc1e202898411e2d11d"
+      },
+      {
+        "name": "containernetworking-plugins-microshift",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:f84b012ff9d960977193db7e2671653163c61a9c187dd762e0169bf080d310bf",
+        "source_location": "https://github.com/openshift/containernetworking-plugins",
+        "commit_id": "23278182eec51396cca07cc1e202898411e2d11d"
+      },
+      {
+        "name": "coredns",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:dbe6c168f4711ec68e86c3366ac62af15fad79d7afa70c574c8d73f45b69df6f",
+        "source_location": "https://github.com/openshift/coredns",
+        "commit_id": "5929cdc03ef425d1db05552589cac0fd4adbd96a"
+      },
+      {
+        "name": "csi-driver-manila",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:28535cddd3064e9e9f7d593d9d77c9df7490deca6e10702796893bcd41e87fba",
+        "source_location": "https://github.com/openshift/kubernetes",
+        "commit_id": "b8b2c80fc60865caaa58f565f41d569355f124eb"
+      },
+      {
+        "name": "csi-driver-manila-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:28535cddd3064e9e9f7d593d9d77c9df7490deca6e10702796893bcd41e87fba",
+        "source_location": "https://github.com/openshift/kubernetes",
+        "commit_id": "b8b2c80fc60865caaa58f565f41d569355f124eb"
+      },
+      {
+        "name": "csi-driver-nfs",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:28535cddd3064e9e9f7d593d9d77c9df7490deca6e10702796893bcd41e87fba",
+        "source_location": "https://github.com/openshift/kubernetes",
+        "commit_id": "b8b2c80fc60865caaa58f565f41d569355f124eb"
+      },
+      {
+        "name": "csi-external-attacher",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:47e9fecf5be1e70c90bd2d952efbfc882d0baf90d12b43577a62b77b3acc19f5",
+        "source_location": "https://github.com/openshift/csi-external-attacher",
+        "commit_id": "3fd668b3f07dd382e5c7b6239d50f7988f652e64"
+      },
+      {
+        "name": "csi-external-provisioner",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:11cd02b3a4a69b3008c0fb57cac0f8a78c11e4f780001ad2e92ac2398f3fad4d",
+        "source_location": "https://github.com/openshift/csi-external-provisioner",
+        "commit_id": "7ff338c9d1296f0e5d4d8080a76bb191c8f3be30"
+      },
+      {
+        "name": "csi-external-resizer",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:2bf306ecc25b852259af0af13adc41fd49415cd251b53c87f6dbef8d5b21bc98",
+        "source_location": "https://github.com/openshift/csi-external-resizer",
+        "commit_id": "14aa7028f485e95c800bb7ffbf9b66a2bf75ceaf"
+      },
+      {
+        "name": "csi-external-snapshot-metadata",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:5f6fcd4f7f525e7ad4cf8e4a555b21f34877e406d313e57d0ca62b3905332b7f",
+        "source_location": "https://github.com/openshift/csi-external-snapshot-metadata",
+        "commit_id": "ce497b1ed7da0b3e9ab51c1cbdc19c54f69361a0"
+      },
+      {
+        "name": "csi-external-snapshotter",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:6fc89f955fa15393408f0ad3296acf73fd1ce88fe548ade92a52467fe2be7db0",
+        "source_location": "https://github.com/openshift/csi-external-snapshotter",
+        "commit_id": "a019d1a9d9e1d26ffd0b2e0d911733180fa608b2"
+      },
+      {
+        "name": "csi-livenessprobe",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:1162d22b313fc40a581c7a430d232101905cb2a80a5deeef310e8e8a2cd31c59",
+        "source_location": "https://github.com/openshift/csi-livenessprobe",
+        "commit_id": "cab57d511106916bba6953977106f06b2fec01fd"
+      },
+      {
+        "name": "csi-node-driver-registrar",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:340a87af04a297d2fc2ec5422e7e68f7e330f2467c1cf0947b24ef2caae42271",
+        "source_location": "https://github.com/openshift/csi-node-driver-registrar",
+        "commit_id": "5766960d82ffb9ef84d15e903ae57d0a6781ef11"
+      },
+      {
+        "name": "csi-snapshot-controller",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:db8be879e62aac4e60a2e0a70bd363db927f25a3b3f8069883972e529c19c58b",
+        "source_location": "https://github.com/openshift/csi-external-snapshotter",
+        "commit_id": "a019d1a9d9e1d26ffd0b2e0d911733180fa608b2"
+      },
+      {
+        "name": "deployer",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:9c22ea9839b224921afdef1a59a8b19b1057822d285cabe3164e319ddcd95e27",
+        "source_location": "https://github.com/openshift/oc",
+        "commit_id": "4b0a124d300cef187037bda6f1b04caa69ab8b62"
+      },
+      {
+        "name": "docker-builder",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:4b6fa05e07910918a181e9563df74e99384b99d88676921aa2a47ef6f3627a29",
+        "source_location": "https://github.com/openshift/builder",
+        "commit_id": "a5718a4f8c8260a997c7f2546b94edd9dcac68aa"
+      },
+      {
+        "name": "docker-registry",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:30ca506a8f03180cc7bc26c4e00f5aeb996a1dcf61fa698a6af740caa72f4847",
+        "source_location": "https://github.com/openshift/image-registry",
+        "commit_id": "ab9f84929eee9019fb5aede74316ea321f99e575"
+      },
+      {
+        "name": "driver-toolkit",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:beac81634e804b30d02792f12ea7a4236cd2b33e73d51797a45e919e55ef46de",
+        "source_location": "https://github.com/openshift/driver-toolkit",
+        "commit_id": "b63b175a79b9fe0c29f6ed63df3c2d7862ba408a"
+      },
+      {
+        "name": "driver-toolkit-10",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:e2f473d783990c8cce5a6185e23c84d8660a984a0fdf835407eb401907854756",
+        "source_location": "https://github.com/openshift/driver-toolkit",
+        "commit_id": "b63b175a79b9fe0c29f6ed63df3c2d7862ba408a"
+      },
+      {
+        "name": "egress-router-cni",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:174315b515d409e4112fe853bcd835f69fff5556c8ccd31feceefabfd69eaa14",
+        "source_location": "https://github.com/openshift/egress-router-cni",
+        "commit_id": "bc639044a3aee89f1f9547ad0539481b8d808516"
+      },
+      {
+        "name": "etcd",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:ca9347295a25d69d8a98576ad579402550635534c42348cda8d54be0bfef34db",
+        "source_location": "https://github.com/openshift/etcd",
+        "commit_id": "7cf5f0dbc98a20dc8b765151ab8b53f3019e3c81"
+      },
+      {
+        "name": "gcp-cloud-controller-manager",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:30edd750f91b6192b77cc0cead0120c6bc81534a2c6198092e61677289be4899",
+        "source_location": "https://github.com/openshift/cloud-provider-gcp",
+        "commit_id": "51c326465b3160124b8097953b42e44f1056da5a"
+      },
+      {
+        "name": "gcp-cluster-api-controllers",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:e5b04ee7f709df199aa19a1cb80a3df23027a0a6162d4ddde67ce89dda312b79",
+        "source_location": "https://github.com/openshift/cluster-api-provider-gcp",
+        "commit_id": "5f2261824f63b608c8911b92bd140d324381ae21"
+      },
+      {
+        "name": "gcp-machine-controllers",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:3e18315a05cef62e4145141ac0f2db3531bda63782914e623adfd5f2b6eca689",
+        "source_location": "https://github.com/openshift/machine-api-provider-gcp",
+        "commit_id": "c3290f925e783a09e2faff9c9c470e55caa50549"
+      },
+      {
+        "name": "gcp-pd-csi-driver",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:94dadb22eca136acf27b62e2589b529ebcf9dd883575e48f9d5f80dc4c23891e",
+        "source_location": "https://github.com/openshift/gcp-pd-csi-driver",
+        "commit_id": "981fb466b5565a755df52bcb6c626d8f7fb82980"
+      },
+      {
+        "name": "gcp-pd-csi-driver-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:5987041c5d483c538d34535945b577b37b0a4caf4914a9393c7bf02266b236b7",
+        "source_location": "https://github.com/openshift/csi-operator",
+        "commit_id": "3974a8b545f06a7f18f442cdcf472b69475d83ad"
+      },
+      {
+        "name": "gcp-workload-identity-federation-webhook",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:268d00adfd16e420609054f0e15ba067cc686b2653f9a8e3c588bb2e2f6702f1",
+        "source_location": "https://github.com/openshift/gcp-workload-identity-federation-webhook",
+        "commit_id": "4501ff2f53576c31df0511b69444e65e1eeba745"
+      },
+      {
+        "name": "haproxy-router",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:d72896d452190d9a96f8926cb5cb6f507d245d5e3aaddab5bef46cb3629ea993",
+        "source_location": "https://github.com/openshift/router",
+        "commit_id": "eb35a8aff38045e77800c8a3b10f9b3479098972"
+      },
+      {
+        "name": "haproxy-router-haproxy28",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:5512b12966c7ecd89ed981a3592015e036c082c4b2b54226d3117b9b3c8a1f61",
+        "source_location": "https://github.com/openshift/router",
+        "commit_id": "eb35a8aff38045e77800c8a3b10f9b3479098972"
+      },
+      {
+        "name": "haproxy-router-haproxy32",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:b722975f994939bb720a16abd37cfb3f8fd7081a1d33858f6696c7383261ed6e",
+        "source_location": "https://github.com/openshift/router",
+        "commit_id": "eb35a8aff38045e77800c8a3b10f9b3479098972"
+      },
+      {
+        "name": "hyperkube",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:ee7810ede4a1c36e0058dee8f7801f3210a6a2c6801d1ab1c016a78d1f634a5c",
+        "source_location": "https://github.com/openshift/kubernetes",
+        "commit_id": "b8b2c80fc60865caaa58f565f41d569355f124eb"
+      },
+      {
+        "name": "hypershift",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:7aaa170c0f364dc268f067b3ab66d0d9332a862203837fc13704ff7d55755710",
+        "source_location": "https://github.com/openshift/hypershift",
+        "commit_id": "a59175452e44d4ed627aee53e128e35e6aeef99a"
+      },
+      {
+        "name": "ibm-cloud-controller-manager",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:28535cddd3064e9e9f7d593d9d77c9df7490deca6e10702796893bcd41e87fba",
+        "source_location": "https://github.com/openshift/kubernetes",
+        "commit_id": "b8b2c80fc60865caaa58f565f41d569355f124eb"
+      },
+      {
+        "name": "ibm-vpc-block-csi-driver",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:28535cddd3064e9e9f7d593d9d77c9df7490deca6e10702796893bcd41e87fba",
+        "source_location": "https://github.com/openshift/kubernetes",
+        "commit_id": "b8b2c80fc60865caaa58f565f41d569355f124eb"
+      },
+      {
+        "name": "ibm-vpc-block-csi-driver-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:28535cddd3064e9e9f7d593d9d77c9df7490deca6e10702796893bcd41e87fba",
+        "source_location": "https://github.com/openshift/kubernetes",
+        "commit_id": "b8b2c80fc60865caaa58f565f41d569355f124eb"
+      },
+      {
+        "name": "ibmcloud-cluster-api-controllers",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:28535cddd3064e9e9f7d593d9d77c9df7490deca6e10702796893bcd41e87fba",
+        "source_location": "https://github.com/openshift/kubernetes",
+        "commit_id": "b8b2c80fc60865caaa58f565f41d569355f124eb"
+      },
+      {
+        "name": "ibmcloud-machine-controllers",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:28535cddd3064e9e9f7d593d9d77c9df7490deca6e10702796893bcd41e87fba",
+        "source_location": "https://github.com/openshift/kubernetes",
+        "commit_id": "b8b2c80fc60865caaa58f565f41d569355f124eb"
+      },
+      {
+        "name": "insights-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:8a7f5e561a99af9c20ee460ea1b06a71f4929c043dcf11bc77262556c40933e4",
+        "source_location": "https://github.com/openshift/insights-operator",
+        "commit_id": "63f2a9615b4c49a07da42db1ce713c7154261504"
+      },
+      {
+        "name": "insights-runtime-exporter",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:34d9ab1184c5784c2b86a5656fee32f7b5d1849fc34004194b7105794664b2c4",
+        "source_location": "https://github.com/openshift/insights-runtime-extractor",
+        "commit_id": "75561a75c91cdd98685d4de87a70ced7516878aa"
+      },
+      {
+        "name": "insights-runtime-extractor",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:c3dc9fd1cc92ec7164595acfd86f33b2301f6cf56238ff7a2f07eac1f74e6c92",
+        "source_location": "https://github.com/openshift/insights-runtime-extractor",
+        "commit_id": "75561a75c91cdd98685d4de87a70ced7516878aa"
+      },
+      {
+        "name": "installer",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:7a90d23ccc79614c7b0b0359f793a2d3665679a658d216d6d383aa2a1bb80519",
+        "source_location": "https://github.com/openshift/installer",
+        "commit_id": "8647f26b2920740cea868af125a419d483a277b0"
+      },
+      {
+        "name": "installer-artifacts",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:02622ff10b0d20615af00f99513dbbbefc88bb5571dc26f7552e117e795059cd",
+        "source_location": "https://github.com/openshift/installer",
+        "commit_id": "8647f26b2920740cea868af125a419d483a277b0"
+      },
+      {
+        "name": "ironic",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:88b18a2c0f734f9c3b6d26460f623c4ac1f7658c41f7ae5d9086da63c8a4e99c",
+        "source_location": "https://github.com/openshift/ironic-image",
+        "commit_id": "8369803c4df5bb9ac004d63f26579e9d3c3e40d1"
+      },
+      {
+        "name": "ironic-agent",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:12b36537d56ab96d20c109d620fe3cd1ffa537d46341026b754953fa2bbf1379",
+        "source_location": "https://github.com/openshift/ironic-agent-image",
+        "commit_id": "601c9bf36bbc4a0796c4c55e59bfe3cc46252ed3"
+      },
+      {
+        "name": "ironic-machine-os-downloader",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:76f3f7d5aa113b4a52ed7d1a0a7fbc8dd6b75756386541d2b5ef39c077565936",
+        "source_location": "https://github.com/openshift/ironic-rhcos-downloader",
+        "commit_id": "f8e41b2ed8915474a99e3eb34b54692afb0611da"
+      },
+      {
+        "name": "ironic-static-ip-manager",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:0f4132a26f7492799548fa64dce8fb3fffb06f19162e288ac28094f1cc79a631",
+        "source_location": "https://github.com/openshift/ironic-static-ip-manager",
+        "commit_id": "486a041897d703d55ef59c98e2b20a01588a0b4c"
+      },
+      {
+        "name": "karpenter-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:fc2b601c32bd09fe1986d7fef093a4f6e10fcf19e82deadfaf2e4b0d23db507b",
+        "source_location": "https://github.com/openshift/karpenter-operator",
+        "commit_id": "56725605325c54693ebed5b0983d5d0478a87fca"
+      },
+      {
+        "name": "keepalived-ipfailover",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:577ca9ccdf6de825069dfda1230d6411a4b51de310519e521c8f4d3fc1ea7fb6",
+        "source_location": "https://github.com/openshift/images",
+        "commit_id": "3f1cf0830f196a6755b8baf179fc0401188251c4"
+      },
+      {
+        "name": "kube-metrics-server",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:ee91e32b2d24d90903fd6259d70a7b14927017b8b71234d214d9ad3740adcf09",
+        "source_location": "https://github.com/openshift/kubernetes-metrics-server",
+        "commit_id": "87f46bcece52a9690a4bf5684448e5ddb721d8e3"
+      },
+      {
+        "name": "kube-proxy",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:1e0e518d17048c760e3e099f37466aa35f1fa6f425b3bbb4cd79e27165887cb1",
+        "source_location": "https://github.com/openshift/kubernetes",
+        "commit_id": "b8b2c80fc60865caaa58f565f41d569355f124eb"
+      },
+      {
+        "name": "kube-rbac-proxy",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:4d4bba07396e2c3157ce8d461058250b997851d8e6b32eda48332ff67aabe924",
+        "source_location": "https://github.com/openshift/kube-rbac-proxy",
+        "commit_id": "14b6905aa3accb8bb16cd92f3438a9868597bd52"
+      },
+      {
+        "name": "kube-state-metrics",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:4cbdbe54263086846e07346e6bc2e932f11d1ab5c2ef397a4e4816eb65a06035",
+        "source_location": "https://github.com/openshift/kube-state-metrics",
+        "commit_id": "f51eb63aea78184f30069ccbeaa2fa346dc9e88d"
+      },
+      {
+        "name": "kube-storage-version-migrator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:f1ff2710301d45d21415626006d54e470cac9b4f23027a6e96f1c291a4615bd1",
+        "source_location": "https://github.com/openshift/kubernetes-kube-storage-version-migrator",
+        "commit_id": "87fa52c72bb3245c90ba1dc3b0e3c02224c6b27b"
+      },
+      {
+        "name": "kube-vip",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:003f74a48572ccc278057a2af2d01f78810257b690941986eea04d4996496a4d",
+        "source_location": "https://github.com/openshift/kube-vip",
+        "commit_id": "1bb8a96eb31eaacc7cb49a9e8e397b66e62d87e9"
+      },
+      {
+        "name": "kubevirt-cloud-controller-manager",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:4c09c4f7568117d0acf8bedae4f9983d4443bacd728342940e5121fadd33c126",
+        "source_location": "https://github.com/openshift/cloud-provider-kubevirt",
+        "commit_id": "1dcf1ec97896555d9cf2594c638d8779692e29e0"
+      },
+      {
+        "name": "kubevirt-csi-driver",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:00b8f0729aef79023973261df23997f90398831015e2c67df3baf596a07553e3",
+        "source_location": "https://github.com/openshift/kubevirt-csi-driver",
+        "commit_id": "05905d2f805968e1c86cb97b2be1440590a48ef3"
+      },
+      {
+        "name": "machine-api-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:d88c5df596027bcdc1cf7c211e938ed44649e42df5aeb7ce2b278dc298a15642",
+        "source_location": "https://github.com/openshift/machine-api-operator",
+        "commit_id": "fcb64975b70e848f193ffd8e9beb1b2a413d84d1"
+      },
+      {
+        "name": "machine-config-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:efd02bb5cacb0de5a867d5095269c37d962ed852c753879e3dbe86526b0c4fcd",
+        "source_location": "https://github.com/openshift/machine-config-operator",
+        "commit_id": "0e2557038232d89cfbf810a6aabf85430d472211"
+      },
+      {
+        "name": "machine-image-customization-controller",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:3576ec2c25d53f41bef5c8e48dfb424307b4eed30eedd0527c5b54b822a1c1ce",
+        "source_location": "https://github.com/openshift/image-customization-controller",
+        "commit_id": "e49b096880f17296d42a77443dc14d732683333d"
+      },
+      {
+        "name": "machine-os-images",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:441715e371af69f01738a78dfa22cdd86745abc6d29e5422b2cf5f85b7b52c14",
+        "source_location": "https://github.com/openshift/machine-os-images",
+        "commit_id": "631d5def9be9903585e92dcde6a877362f12586b"
+      },
+      {
+        "name": "metallb-frr",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:52566eecfe5bc24d7e0979a2205689159a8fa7791db7286360295df726934a16",
+        "source_location": "https://github.com/openshift/frr",
+        "commit_id": "f47b9e073cb4dc03d0b4259d711a156052185044"
+      },
+      {
+        "name": "monitoring-plugin",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:ed95c54205a727fae460948d546bf1e695bae7f7a14a29864585986ea91b4cbe",
+        "source_location": "https://github.com/openshift/monitoring-plugin",
+        "commit_id": "c243b5a09dbd8fec17ab115e416f15c7e96c10fc"
+      },
+      {
+        "name": "multus-admission-controller",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:034618b06bc4ec59e7892ff9c6f5afd74a6f271feabee69d1176443d1f341e62",
+        "source_location": "https://github.com/openshift/multus-admission-controller",
+        "commit_id": "c0bdec9ce6a1a69985fdba5481c47fb34461eb6c"
+      },
+      {
+        "name": "multus-cni",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:224cb7bc3923e406f53d5247eec266bb19e7e4b2ac6859035103d6e00ea48e4d",
+        "source_location": "https://github.com/openshift/multus-cni",
+        "commit_id": "8f597f4b90dffe1d1cb9aee558fe53a0046c9e35"
+      },
+      {
+        "name": "multus-cni-microshift",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:e1cda6273cbf7c11423073b6bec273e04c51462fc9d1758797aee9edda337034",
+        "source_location": "https://github.com/openshift/multus-cni",
+        "commit_id": "8f597f4b90dffe1d1cb9aee558fe53a0046c9e35"
+      },
+      {
+        "name": "multus-networkpolicy",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:1a7da0c3d619a763f9c4e558b5ab34f09b3ffa912eb8935d8888ea88efc7ccaa",
+        "source_location": "https://github.com/openshift/multus-networkpolicy",
+        "commit_id": "bfbac5025c056c4bf53aeeef50c4bcf466f5eb11"
+      },
+      {
+        "name": "multus-route-override-cni",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:74dd83bb46359267cf5b77299b6a39bab898aa29be15a49e4f469feac21d813a",
+        "source_location": "https://github.com/openshift/route-override-cni",
+        "commit_id": "0c111164a2c5c7f315aa58f257b7fa862e1c6b51"
+      },
+      {
+        "name": "multus-whereabouts-ipam-cni",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:bd45a4abcc2e2fa388d205ca043026466dbad83bbf00cae32ad225f5602ab04c",
+        "source_location": "https://github.com/openshift/whereabouts-cni",
+        "commit_id": "77810eb02c634bee98b8bda17adb6adf69716d02"
+      },
+      {
+        "name": "must-gather",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:23fe674decc5f550d1f3150f2011439569c164e086a0322f0e9e235a45480f41",
+        "source_location": "https://github.com/openshift/must-gather",
+        "commit_id": "f4c72a69ebedddead25591da3a115bc4b0bc49ca"
+      },
+      {
+        "name": "network-interface-bond-cni",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:7918989c84a817a234b6e76c9c20a1a8fb3f3423e40cb04dd766590d2dd94082",
+        "source_location": "https://github.com/openshift/bond-cni",
+        "commit_id": "2c395f566f259f1a1726409e2472029fa52918c9"
+      },
+      {
+        "name": "network-metrics-daemon",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:42ea844787bc78544d32780fd610e9325595cf149b29fe4e26b64d434fb62879",
+        "source_location": "https://github.com/openshift/network-metrics-daemon",
+        "commit_id": "82a60353740a54e16ae88e9cbd963a00f7f74a33"
+      },
+      {
+        "name": "network-tools",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:d7a0a657fd27ec33199982c7ede1fbb4e2863724d2404020f4e785915565d210",
+        "source_location": "https://github.com/openshift/network-tools",
+        "commit_id": "0b53ac3dccf59cd169555bf18c207122374bf003"
+      },
+      {
+        "name": "networking-console-plugin",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:041e2ed5e5f8179e88d0db6fc32d7f2af8dadbe7e91f691467f5eb3467098aea",
+        "source_location": "https://github.com/openshift/networking-console-plugin",
+        "commit_id": "d91e805c0c768b23b71de8e4cea8c4128cafc067"
+      },
+      {
+        "name": "nutanix-cloud-controller-manager",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:28535cddd3064e9e9f7d593d9d77c9df7490deca6e10702796893bcd41e87fba",
+        "source_location": "https://github.com/openshift/kubernetes",
+        "commit_id": "b8b2c80fc60865caaa58f565f41d569355f124eb"
+      },
+      {
+        "name": "nutanix-machine-controllers",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:28535cddd3064e9e9f7d593d9d77c9df7490deca6e10702796893bcd41e87fba",
+        "source_location": "https://github.com/openshift/kubernetes",
+        "commit_id": "b8b2c80fc60865caaa58f565f41d569355f124eb"
+      },
+      {
+        "name": "oauth-apiserver",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:ee35df1d9d984da0ac6f934d0e9ead71503568c264094f661f50359c8e979243",
+        "source_location": "https://github.com/openshift/oauth-apiserver",
+        "commit_id": "d7210a22725ec41f3d15b3bf0fb402b4bc50eb48"
+      },
+      {
+        "name": "oauth-proxy",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:162b5c54294bf95f6f95d8f38931635def0cf6e04d8a9679c3886dc93344415b",
+        "source_location": "https://github.com/openshift/oauth-proxy",
+        "commit_id": "f4fb9013872724cf5ab5874904dcc41b40b48c66"
+      },
+      {
+        "name": "oauth-server",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:fdeadc7bbf5d3b28252903d7653cefc39d4256776106c20e044389b8fd6cb985",
+        "source_location": "https://github.com/openshift/oauth-server",
+        "commit_id": "e1a28882b283cf0be80628c7aaae83cb9020afd0"
+      },
+      {
+        "name": "olm-catalogd",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:9435796d855067a2690d6a273c31f6ce9f366e2da27fa5b6c3bbda14d319eb30",
+        "source_location": "https://github.com/openshift/operator-framework-operator-controller",
+        "commit_id": "49582d3d95fd5e5c8e2d232bf0d5568860514e5d"
+      },
+      {
+        "name": "olm-operator-controller",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:b43cccfd8bec030d8c9f94784a36a6f23708d2ece5ec2fcacec832f320760f51",
+        "source_location": "https://github.com/openshift/operator-framework-operator-controller",
+        "commit_id": "49582d3d95fd5e5c8e2d232bf0d5568860514e5d"
+      },
+      {
+        "name": "openshift-apiserver",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:1dc4c9f9d0f1d0475b376b479ea5ab8928a5f268f2871f75318811803ade5079",
+        "source_location": "https://github.com/openshift/openshift-apiserver",
+        "commit_id": "5bbe8e7ad5451909ad22caaa9e5d2a98840b468e"
+      },
+      {
+        "name": "openshift-controller-manager",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:da2ddfc9fa93b77f06780ac532b2cbbad1d30c6f0ea53b772008b6b344c15a44",
+        "source_location": "https://github.com/openshift/openshift-controller-manager",
+        "commit_id": "726a0562818b68faccfa130ae7ea17ff42915418"
+      },
+      {
+        "name": "openshift-state-metrics",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:9b8549caac670b7c1ee816eb0da6a6134e73ace6844e671128ae5fad8a343639",
+        "source_location": "https://github.com/openshift/openshift-state-metrics",
+        "commit_id": "24da765b7f06cec8ba36fffa68d11b500e81f8bd"
+      },
+      {
+        "name": "openstack-cinder-csi-driver",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:86d593c4759f0f84cb465e6d810e8f9fbd083db9b4c792270fa4fa297b809a92",
+        "source_location": "https://github.com/openshift/cloud-provider-openstack",
+        "commit_id": "f32d78f4758c69c67b453a83e1345a417b4a63c9"
+      },
+      {
+        "name": "openstack-cinder-csi-driver-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:a81eb0d927e564567edddaf124e208e03853719b2f461186ad7596b568d212f8",
+        "source_location": "https://github.com/openshift/csi-operator",
+        "commit_id": "3974a8b545f06a7f18f442cdcf472b69475d83ad"
+      },
+      {
+        "name": "openstack-cloud-controller-manager",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:f6859fbda1c17a0a5a5621ec6465925ab84b8c41d5a476be2f1ce6b5398f8e37",
+        "source_location": "https://github.com/openshift/cloud-provider-openstack",
+        "commit_id": "f32d78f4758c69c67b453a83e1345a417b4a63c9"
+      },
+      {
+        "name": "openstack-cluster-api-controllers",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:0905d5c359e78fb80d0f976e959be2bac1289779221c0f2b2982718833b53db3",
+        "source_location": "https://github.com/openshift/cluster-api-provider-openstack",
+        "commit_id": "e77483b082e5e77ffc2276d5a68e8c865ab245a8"
+      },
+      {
+        "name": "openstack-machine-api-provider",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:f116e3834e101b29c997e0c66278050bd87d1d82684d5ed0bf990f3ae94673cb",
+        "source_location": "https://github.com/openshift/machine-api-provider-openstack",
+        "commit_id": "0b4a6d1ac12fe27b56392263291e0efd93db7791"
+      },
+      {
+        "name": "openstack-resource-controller",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:8a03fc7fd56d28131260cabcaf6a436e721b25a6e8e0e1dc8f32163c855a8a3a",
+        "source_location": "https://github.com/openshift/openstack-resource-controller",
+        "commit_id": "58dbc0482c144c21effee2476947889122a518eb"
+      },
+      {
+        "name": "operator-framework-tools",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:5e8859601e312ea32d6c1eb6426dbf0cff57e54e6a3adac2573fe443a935038e",
+        "source_location": "https://github.com/openshift/operator-framework-olm",
+        "commit_id": "c3d56d2021bbb8d57bc359fabded3b35b253f55e"
+      },
+      {
+        "name": "operator-lifecycle-manager",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:915d000c1af02880be0990a303619d3fcad74092df0d43912259ccabcc3c2850",
+        "source_location": "https://github.com/openshift/operator-framework-olm",
+        "commit_id": "c3d56d2021bbb8d57bc359fabded3b35b253f55e"
+      },
+      {
+        "name": "operator-marketplace",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:4081dbde677432486df95dea26e38245f92b2cb5c651a36ee0261f360674791a",
+        "source_location": "https://github.com/operator-framework/operator-marketplace",
+        "commit_id": "fa9e19b2ae7ad8de20b345e3bd736923f5c516cc"
+      },
+      {
+        "name": "operator-registry",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:9d25751e76ce61b0bb849c5b363f14758a9ceff7cb5b14bc66ce3e4d0b988a06",
+        "source_location": "https://github.com/openshift/operator-framework-olm",
+        "commit_id": "c3d56d2021bbb8d57bc359fabded3b35b253f55e"
+      },
+      {
+        "name": "ovn-kubernetes",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:5b0255ad8599b0b3a81ebd435300afbac27102927a7c51ca43584dc8d9f27f2b",
+        "source_location": "https://github.com/openshift/ovn-kubernetes",
+        "commit_id": "23b61c3ffcd93b8c7e85e913d37bbf82f47eedb9"
+      },
+      {
+        "name": "ovn-kubernetes-microshift",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:4aec019a7e0ea6166a8a34a84400ebc62e6e0c7207db8e1234520acdaf0b59a6",
+        "source_location": "https://github.com/openshift/ovn-kubernetes",
+        "commit_id": "23b61c3ffcd93b8c7e85e913d37bbf82f47eedb9"
+      },
+      {
+        "name": "pod",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:28535cddd3064e9e9f7d593d9d77c9df7490deca6e10702796893bcd41e87fba",
+        "source_location": "https://github.com/openshift/kubernetes",
+        "commit_id": "b8b2c80fc60865caaa58f565f41d569355f124eb"
+      },
+      {
+        "name": "powervs-block-csi-driver",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:28535cddd3064e9e9f7d593d9d77c9df7490deca6e10702796893bcd41e87fba",
+        "source_location": "https://github.com/openshift/kubernetes",
+        "commit_id": "b8b2c80fc60865caaa58f565f41d569355f124eb"
+      },
+      {
+        "name": "powervs-block-csi-driver-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:28535cddd3064e9e9f7d593d9d77c9df7490deca6e10702796893bcd41e87fba",
+        "source_location": "https://github.com/openshift/kubernetes",
+        "commit_id": "b8b2c80fc60865caaa58f565f41d569355f124eb"
+      },
+      {
+        "name": "powervs-cloud-controller-manager",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:28535cddd3064e9e9f7d593d9d77c9df7490deca6e10702796893bcd41e87fba",
+        "source_location": "https://github.com/openshift/kubernetes",
+        "commit_id": "b8b2c80fc60865caaa58f565f41d569355f124eb"
+      },
+      {
+        "name": "powervs-machine-controllers",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:28535cddd3064e9e9f7d593d9d77c9df7490deca6e10702796893bcd41e87fba",
+        "source_location": "https://github.com/openshift/kubernetes",
+        "commit_id": "b8b2c80fc60865caaa58f565f41d569355f124eb"
+      },
+      {
+        "name": "prom-label-proxy",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:f2db40076c70ae63eab2459ce87d263f29ff453d58d55f7e9e51e0ba3309c60e",
+        "source_location": "https://github.com/openshift/prom-label-proxy",
+        "commit_id": "6a214d5e8a141eb8a07e74d1cdb8a9a80be22015"
+      },
+      {
+        "name": "prometheus",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:c232085afe2c56f9bbbc2f75ae6ca214d70ea07207dba850ac1f7608409df9c0",
+        "source_location": "https://github.com/openshift/prometheus",
+        "commit_id": "127adf44c2af0612f812594fd10a9e06392146ed"
+      },
+      {
+        "name": "prometheus-alertmanager",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:7605931dee20f254287749019ce99636f6af54296fa958f32b02dd44062039dc",
+        "source_location": "https://github.com/openshift/prometheus-alertmanager",
+        "commit_id": "7c923dc6e56f150807d8f643da8357d315415c7f"
+      },
+      {
+        "name": "prometheus-config-reloader",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:5e0721578b0f9b4958f93d04a598a7648c95a819a8387693d029a5b5cbec690f",
+        "source_location": "https://github.com/openshift/prometheus-operator",
+        "commit_id": "a66f3a8975d843f9a2dbee434833821190e1752e"
+      },
+      {
+        "name": "prometheus-node-exporter",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:a12360b674bc9d38341871b1b730607401b2aba517839268fb456c40d912fe28",
+        "source_location": "https://github.com/openshift/node_exporter",
+        "commit_id": "ae80a6d76915cb4461533c270cd580604049eb22"
+      },
+      {
+        "name": "prometheus-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:a22a1dc6babbc6bae5b22bc93bae4b98697ac8e8bad81d1a295a273583dc0c2c",
+        "source_location": "https://github.com/openshift/prometheus-operator",
+        "commit_id": "a66f3a8975d843f9a2dbee434833821190e1752e"
+      },
+      {
+        "name": "prometheus-operator-admission-webhook",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:b395661c17a9addd2c3e2f886b2b78ba3a2cc05c5fa4581aa00d3aa2a587c960",
+        "source_location": "https://github.com/openshift/prometheus-operator",
+        "commit_id": "a66f3a8975d843f9a2dbee434833821190e1752e"
+      },
+      {
+        "name": "rhel-coreos",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:fa89d6f31aae2816d2b7b745c966d7bc51bc84f97f43f15f34876801f3078f13",
+        "source_location": "https://github.com/openshift/os",
+        "commit_id": "7324ccd30e5b2b3146639cb610bfe92c743c91a1"
+      },
+      {
+        "name": "rhel-coreos-10",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:b37599963e89bd8239258523287638cf83caed19477a0c9084cc159b2dd64edf",
+        "source_location": "https://github.com/openshift/os",
+        "commit_id": "7324ccd30e5b2b3146639cb610bfe92c743c91a1"
+      },
+      {
+        "name": "rhel-coreos-10-extensions",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:9070115bb6280dcd2ac1db614e591dc0ad7bb180180b6016620f6140c882562a",
+        "source_location": "https://github.com/openshift/os",
+        "commit_id": "7324ccd30e5b2b3146639cb610bfe92c743c91a1"
+      },
+      {
+        "name": "rhel-coreos-extensions",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:d69f31f7b394334bcd3cc5a243bff338e018e100307813fd5bb7f544ba1a1755",
+        "source_location": "https://github.com/openshift/os",
+        "commit_id": "7324ccd30e5b2b3146639cb610bfe92c743c91a1"
+      },
+      {
+        "name": "route-controller-manager",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:1bcde7debc99f3e6d0772b7fdd4a01adf98b367aa7e873fbdb7725685f42f1e1",
+        "source_location": "https://github.com/openshift/route-controller-manager",
+        "commit_id": "59697cf7af4517dd44e28179a57f7f35b6ea0e22"
+      },
+      {
+        "name": "service-ca-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:1eb359fcf306da527bb297f9e8012ddbe15015bd07998d09e8712300cb996fe3",
+        "source_location": "https://github.com/openshift/service-ca-operator",
+        "commit_id": "ed872ba14b615ca5726ae90e987268877a0b0b20"
+      },
+      {
+        "name": "telemeter",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:61612e08bb84cf7b12495773d500a265916563a8acb6f1abc436a95b445f7c79",
+        "source_location": "https://github.com/openshift/telemeter",
+        "commit_id": "5eb6dff8fd9d22d61b33df7af0af51f57fc2eebb"
+      },
+      {
+        "name": "tests",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:eb5279d115c2730ade43a6aaa6ae6c073973a6076782dabc58a742af27877eff",
+        "source_location": "https://github.com/openshift/origin",
+        "commit_id": "d4707bc839019f69ab1d95ae92a7aa68968fd29a"
+      },
+      {
+        "name": "thanos",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:328caa92a221325863b4dcf50446d377b6d2760934fa23b25f336e08019514a6",
+        "source_location": "https://github.com/openshift/thanos",
+        "commit_id": "2c1599d96f7eb74531f883dde971e208de0f64b8"
+      },
+      {
+        "name": "tools",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:0d89fecb8b0bfc345fd268890dfbe3b776ffb6baaeab595d8bbe7381841e35b3",
+        "source_location": "https://github.com/openshift/oc",
+        "commit_id": "4b0a124d300cef187037bda6f1b04caa69ab8b62"
+      },
+      {
+        "name": "volume-data-source-validator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:b2e1f501b04fea4fdb1d25b2effbf0fe27ac133f78cac149ca40a08ef540966e",
+        "source_location": "https://github.com/openshift/volume-data-source-validator",
+        "commit_id": "42a87e53d18314300ffc1d91845f2667ea3812a7"
+      },
+      {
+        "name": "vsphere-cloud-controller-manager",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:28535cddd3064e9e9f7d593d9d77c9df7490deca6e10702796893bcd41e87fba",
+        "source_location": "https://github.com/openshift/kubernetes",
+        "commit_id": "b8b2c80fc60865caaa58f565f41d569355f124eb"
+      },
+      {
+        "name": "vsphere-cluster-api-controllers",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:28535cddd3064e9e9f7d593d9d77c9df7490deca6e10702796893bcd41e87fba",
+        "source_location": "https://github.com/openshift/kubernetes",
+        "commit_id": "b8b2c80fc60865caaa58f565f41d569355f124eb"
+      },
+      {
+        "name": "vsphere-csi-driver",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:28535cddd3064e9e9f7d593d9d77c9df7490deca6e10702796893bcd41e87fba",
+        "source_location": "https://github.com/openshift/kubernetes",
+        "commit_id": "b8b2c80fc60865caaa58f565f41d569355f124eb"
+      },
+      {
+        "name": "vsphere-csi-driver-operator",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:28535cddd3064e9e9f7d593d9d77c9df7490deca6e10702796893bcd41e87fba",
+        "source_location": "https://github.com/openshift/kubernetes",
+        "commit_id": "b8b2c80fc60865caaa58f565f41d569355f124eb"
+      },
+      {
+        "name": "vsphere-csi-driver-syncer",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:28535cddd3064e9e9f7d593d9d77c9df7490deca6e10702796893bcd41e87fba",
+        "source_location": "https://github.com/openshift/kubernetes",
+        "commit_id": "b8b2c80fc60865caaa58f565f41d569355f124eb"
+      },
+      {
+        "name": "vsphere-problem-detector",
+        "repository": "quay.io/openshift-release-dev/ocp-v5.0-art-dev",
+        "digest": "sha256:28535cddd3064e9e9f7d593d9d77c9df7490deca6e10702796893bcd41e87fba",
+        "source_location": "https://github.com/openshift/kubernetes",
+        "commit_id": "b8b2c80fc60865caaa58f565f41d569355f124eb"
+      }
+    ]
+  },
+  "release_metadata": {
+    "previous": [
+      "4.22.17",
+      "4.22.18",
+      "4.22.19",
+      "4.22.20",
+      "4.22.21",
+      "4.22.22",
+      "5.0.0"
+    ],
+    "errata_url": "https://access.redhat.com/errata/RHSA-2026:94538"
+  },
+  "source": {
+    "documented_by": "Cincinnati upgrade graph (developers.redhat.com, Upgrades Information Service): node payload quay.io/openshift-release-dev/ocp-release@sha256:85501dcf8e8eca0c50fbe806f3352900f817aa65f4a68cf7a6bbbae627be4621",
+    "obtained_by": "registry v2: manifest, config blob, release-manifests layer (digests verified)",
+    "first_seen_at": "2026-12-28T16:18:44Z",
+    "layer": {
+      "digest": "sha256:7839c9b90d3459bc7ef4f5b9610f7e0761cbc037a556412f3f3bfecb18e79164",
+      "size": 1962582
+    }
+  }
+}

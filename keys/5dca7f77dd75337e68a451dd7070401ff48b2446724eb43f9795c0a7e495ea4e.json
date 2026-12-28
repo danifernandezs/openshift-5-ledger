@@ -1,0 +1,21 @@
+{
+  "schema": "ledger.key/v0",
+  "fingerprint": "sha256:5dca7f77dd75337e68a451dd7070401ff48b2446724eb43f9795c0a7e495ea4e",
+  "format": "cosign-public-key",
+  "algorithm": "rsa-4096",
+  "public_key": "-----BEGIN PUBLIC KEY-----\nMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA3C2eTgIAJ7hlox7CH+Hp\nMjt1/mneaw2z9GtOMRiRhH2kOYjTZteKHKgYBGpebj4AqJVbuQibXe6JaQGAADGE\nNez3NWlUzBo/EQA0irCFszvXUm16qaY0o39FimjlUZ/hmU5YcHxq34v98xlkQmEq\nzJ0GEI33mY1LmaD3vabgwYg0oysI95gUuNO5NgYPp8X4DhShJkrTIyt2KLHXYnA0\nLs8BeloOYReNraflJDsshNUDXx02aAVRwdc1xIP0+E9Yi65dN3+9QyXD9Fz+s+L3\ncg8wl7YwvYoVv48gvIfLyIn2Thv6S96GEzmphk4cX0Hz+gRGhqjrj58ShRg9mz+k\nruaGEnTg2KpVGH3wr8gOTuAY2kj2v5ahgekxWZE7Nok3b50J4JgayiJuR/dtraP1\neL29E0nvjGl1zmQyF6Vg4gHUv0jKkrrvAD8sWMccAKM3msWSMnEZNNycM4HNShlc\nQxnqSYEItz0fcj7XjkJnp10NugiUZSKySW8w4GxShSkhdFo0rD9dTIQfBhy/udtP\nYI++eh+n7A5vQUxZNANfj9HQl/5gyElUzM2NzBvDzGzYR5WUdEDh9ICR8fQi1R15\nKYSHvNW7Ennp7YOgyvkhJGpENOBAwsZK1Ha2BYavL2M942sJHq9D5xK+g+3AO5yz\nzWcjiAC1e8EDOqEicMTwNK8CAwEAAQ==\n-----END PUBLIC KEY-----\n",
+  "published_by": {
+    "documented_by": "No published location known: only present in the Rekor bundle of each cosign signature",
+    "location": "quay.io/openshift-release-dev/ocp-release:sha256-008842924d858e9e9dacee1747f89814e6bd90ed83fc2609312fb75d07caeab3.sig -> layers [1, 3] -> annotation dev.sigstore.cosign/bundle -> Payload.body -> spec.signature.publicKey.content",
+    "obtained_by": "registry v2: .sig manifest, layer annotations, base64 decoded",
+    "discovered_by": "public keys carried by the Rekor bundles of the cosign signatures of quay.io/openshift-release-dev/ocp-release:5.0.6-x86_64"
+  },
+  "first_seen": {
+    "at": "2026-12-28T16:19:09Z",
+    "in": "cosign signature of release 5.0.6/amd64"
+  },
+  "roles": [
+    "cosign-signer"
+  ],
+  "notes": "Secondary cosign signer; purpose and rotation policy not documented by Red Hat."
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "ledger.signature/v0",
+  "id": "sha256:e5b572484d6d0c38e59b1ac58f5e444b7ac5140212a40659e64cba6735b681eb",
+  "kind": "cosign",
+  "created_at": "2026-10-29T16:10:21Z",
+  "subject": {
+    "repository": "quay.io/openshift-release-dev/ocp-release",
+    "digest": "sha256:5d7ed8b3e98bc3a10c50f36f07262a962d59ad2d3ea5fb4935ff10c408c02e55",
+    "reference": "quay.io/openshift-release-dev/ocp-release@sha256:5d7ed8b3e98bc3a10c50f36f07262a962d59ad2d3ea5fb4935ff10c408c02e55",
+    "version": "5.0.0",
+    "arch": "x86_64"
+  },
+  "key": "sha256:5dca7f77dd75337e68a451dd7070401ff48b2446724eb43f9795c0a7e495ea4e",
+  "source": {
+    "type": "oci-tag",
+    "location": "quay.io/openshift-release-dev/ocp-release:sha256-5d7ed8b3e98bc3a10c50f36f07262a962d59ad2d3ea5fb4935ff10c408c02e55.sig",
+    "layer": 1,
+    "layers": [
+      1,
+      5
+    ],
+    "documented_by": "Sigstore documentation (docs.okd.io, Using Sigstore): cosign signatures live in the `sha256-<digest>.sig` tag of the signed repository",
+    "obtained_by": "registry v2: .sig manifest and layer blob (digests verified)",
+    "first_seen_at": "2026-12-28T16:20:13Z",
+    "artifact": {
+      "sha256": "sha256:3843b15b66612003b544da2c09a8393d2a4105da9b1fca2ae18f36cb9945a955",
+      "path": "artifacts/3843b15b66612003b544da2c09a8393d2a4105da9b1fca2ae18f36cb9945a955.json"
+    },
+    "payload_artifact": {
+      "sha256": "sha256:73b207756566969012d06db1cc59a2a4a86cd400f03083f7f13855a10e150e6e",
+      "path": "artifacts/73b207756566969012d06db1cc59a2a4a86cd400f03083f7f13855a10e150e6e.json"
+    }
+  },
+  "transparency": {
+    "log_id": "sha256:ca942090268a346a8664aa2963df280e7e01d7e3229aa8d523c8eeebb47a0e3b",
+    "log_index": 12473425,
+    "integrated_at": "2026-10-29T16:10:21Z",
+    "public": false
+  },
+  "first_check": {
+    "at": "2026-12-28T16:20:19Z",
+    "tool": "cosign v3.1.7",
+    "method": "cosign verify --key sha256:5dca7f77dd75337e68a451dd7070401ff48b2446724eb43f9795c0a7e495ea4e --rekor-threshold=0 quay.io/openshift-release-dev/ocp-release@sha256:5d7ed8b3e98bc3a10c50f36f07262a962d59ad2d3ea5fb4935ff10c408c02e55",
+    "ok": true,
+    "detail": "4 signature(s) of this digest verified with this key"
+  }
+}

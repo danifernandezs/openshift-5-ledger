@@ -1,0 +1,46 @@
+{
+  "schema": "ledger.signature/v0",
+  "id": "sha256:a0e22c74b35100258c8a85fedc1f3613b667abd138db75ce0602419d43944aa8",
+  "kind": "cosign",
+  "created_at": "2026-12-15T14:56:10Z",
+  "subject": {
+    "repository": "quay.io/openshift-release-dev/ocp-release",
+    "digest": "sha256:008842924d858e9e9dacee1747f89814e6bd90ed83fc2609312fb75d07caeab3",
+    "reference": "quay.io/openshift-release-dev/ocp-release@sha256:008842924d858e9e9dacee1747f89814e6bd90ed83fc2609312fb75d07caeab3",
+    "version": "5.0.6",
+    "arch": "x86_64"
+  },
+  "key": "sha256:5dca7f77dd75337e68a451dd7070401ff48b2446724eb43f9795c0a7e495ea4e",
+  "source": {
+    "type": "oci-tag",
+    "location": "quay.io/openshift-release-dev/ocp-release:sha256-008842924d858e9e9dacee1747f89814e6bd90ed83fc2609312fb75d07caeab3.sig",
+    "layer": 1,
+    "layers": [
+      1
+    ],
+    "documented_by": "Sigstore documentation (docs.okd.io, Using Sigstore): cosign signatures live in the `sha256-<digest>.sig` tag of the signed repository",
+    "obtained_by": "registry v2: .sig manifest and layer blob (digests verified)",
+    "first_seen_at": "2026-12-28T16:24:47Z",
+    "artifact": {
+      "sha256": "sha256:96e42e539dc0ac27316f640b2379adee6881f8e7999236b057d3bc153d5d9297",
+      "path": "artifacts/96e42e539dc0ac27316f640b2379adee6881f8e7999236b057d3bc153d5d9297.json"
+    },
+    "payload_artifact": {
+      "sha256": "sha256:f710e1adf8cd6a3ecdb18424af2dffb437dbdf7d9f17288e6a2f8130e05fb663",
+      "path": "artifacts/f710e1adf8cd6a3ecdb18424af2dffb437dbdf7d9f17288e6a2f8130e05fb663.json"
+    }
+  },
+  "transparency": {
+    "log_id": "sha256:ca942090268a346a8664aa2963df280e7e01d7e3229aa8d523c8eeebb47a0e3b",
+    "log_index": 14435982,
+    "integrated_at": "2026-12-15T14:56:10Z",
+    "public": false
+  },
+  "first_check": {
+    "at": "2026-12-28T16:24:53Z",
+    "tool": "cosign v3.1.7",
+    "method": "cosign verify --key sha256:5dca7f77dd75337e68a451dd7070401ff48b2446724eb43f9795c0a7e495ea4e --rekor-threshold=0 quay.io/openshift-release-dev/ocp-release@sha256:008842924d858e9e9dacee1747f89814e6bd90ed83fc2609312fb75d07caeab3",
+    "ok": true,
+    "detail": "2 signature(s) of this digest verified with this key"
+  }
+}

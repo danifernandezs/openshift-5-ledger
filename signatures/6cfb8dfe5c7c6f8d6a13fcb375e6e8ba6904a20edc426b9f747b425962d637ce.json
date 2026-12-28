@@ -1,0 +1,47 @@
+{
+  "schema": "ledger.signature/v0",
+  "id": "sha256:6cfb8dfe5c7c6f8d6a13fcb375e6e8ba6904a20edc426b9f747b425962d637ce",
+  "kind": "cosign",
+  "created_at": "2026-10-29T16:10:31Z",
+  "subject": {
+    "repository": "quay.io/openshift-release-dev/ocp-release",
+    "digest": "sha256:30489c24feeb07ade3f7e4b0139225780828bbc5473446ed2e055c95d3cdc2ea",
+    "reference": "quay.io/openshift-release-dev/ocp-release:5.0.0-aarch64",
+    "version": "5.0.0",
+    "arch": "aarch64"
+  },
+  "key": "sha256:5dca7f77dd75337e68a451dd7070401ff48b2446724eb43f9795c0a7e495ea4e",
+  "source": {
+    "type": "oci-tag",
+    "location": "quay.io/openshift-release-dev/ocp-release:sha256-30489c24feeb07ade3f7e4b0139225780828bbc5473446ed2e055c95d3cdc2ea.sig",
+    "layer": 3,
+    "layers": [
+      3,
+      7
+    ],
+    "documented_by": "Sigstore documentation (docs.okd.io, Using Sigstore): cosign signatures live in the `sha256-<digest>.sig` tag of the signed repository",
+    "obtained_by": "registry v2: .sig manifest and layer blob (digests verified)",
+    "first_seen_at": "2026-12-28T16:19:16Z",
+    "artifact": {
+      "sha256": "sha256:67ce0276f086b3e2e4ebba9ac24584145058e4623762e8c6001ced31bbc6f85b",
+      "path": "artifacts/67ce0276f086b3e2e4ebba9ac24584145058e4623762e8c6001ced31bbc6f85b.json"
+    },
+    "payload_artifact": {
+      "sha256": "sha256:5ee9544726e96f99fae849cc2a717185967fe826d9b336d65f5733cbd6dbd631",
+      "path": "artifacts/5ee9544726e96f99fae849cc2a717185967fe826d9b336d65f5733cbd6dbd631.json"
+    }
+  },
+  "transparency": {
+    "log_id": "sha256:ca942090268a346a8664aa2963df280e7e01d7e3229aa8d523c8eeebb47a0e3b",
+    "log_index": 12473444,
+    "integrated_at": "2026-10-29T16:10:31Z",
+    "public": false
+  },
+  "first_check": {
+    "at": "2026-12-28T16:19:28Z",
+    "tool": "cosign v3.1.7",
+    "method": "cosign verify --key sha256:5dca7f77dd75337e68a451dd7070401ff48b2446724eb43f9795c0a7e495ea4e --rekor-threshold=0 quay.io/openshift-release-dev/ocp-release@sha256:30489c24feeb07ade3f7e4b0139225780828bbc5473446ed2e055c95d3cdc2ea",
+    "ok": true,
+    "detail": "4 signature(s) of this digest verified with this key"
+  }
+}
