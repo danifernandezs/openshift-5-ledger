@@ -42,6 +42,25 @@
         }
       }
     },
+    "graphs": {
+      "description": "Summary of every channel x architecture graph looked at in this cycle: the normalized snapshot hash and its size. Comparing hashes between cycles tells whether the upstream changed; the details live in the immutable records.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["snapshot_sha256", "nodes", "edges", "conditional_edges", "latest"],
+          "properties": {
+            "snapshot_sha256": { "type": "string", "pattern": "^sha256:[0-9a-f]{64}$" },
+            "nodes": { "type": "integer", "minimum": 0 },
+            "edges": { "type": "integer", "minimum": 0 },
+            "conditional_edges": { "type": "integer", "minimum": 0 },
+            "latest": { "type": ["string", "null"] }
+          }
+        }
+      }
+    },
     "added": {
       "description": "New files written in this cycle, by type (ids are the hexadecimal part).",
       "type": "object",
