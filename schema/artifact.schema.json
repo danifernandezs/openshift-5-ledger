@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/danifernandezs/openshift-5-ledger/blob/main/schema/artifact.schema.json",
+  "title": "Raw artifact envelope",
+  "description": "One file per artifact in artifacts/<hex>.json, written once. It keeps a response exactly as Red Hat served it (the cosign `.sig` manifest, one of its layer payloads, or a `signature-1` file) inside a JSON envelope. The file name and `sha256` are the SHA-256 of the original bytes: decoding `bytes_base64` reproduces them bit for bit, so the signature can be re-verified offline even if the source stops serving it.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "sha256", "source", "content_type", "obtained_at", "bytes_base64"],
+  "properties": {
+    "schema": { "const": "ledger.artifact/v0", "description": "Format version of this record." },
+    "sha256": {
+      "description": "SHA-256 of the original bytes (the ones encoded in `bytes_base64`); also the file name.",
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    },
+    "source": {
+      "description": "Where the bytes were fetched from: a registry reference (`quay.io/...:sha256-....sig`, with the layer when it is a payload) or an HTTP URL.",
+      "type": "string"
+    },
+    "content_type": { "description": "Content-Type reported by the source, if any.", "type": "string" },
+    "obtained_at": { "description": "When the ledger fetched it (ISO 8601 UTC).", "type": "string", "format": "date-time" },
+    "bytes_base64": {
+      "description": "The original bytes, base64 encoded. `base64 -d` gives back exactly what was served.",
+      "type": "string",
+      "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+      "contentEncoding": "base64"
+    }
+  }
+}
