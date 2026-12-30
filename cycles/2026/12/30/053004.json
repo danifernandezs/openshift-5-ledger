@@ -1,0 +1,131 @@
+{
+  "schema": "ledger.cycle/v0",
+  "started_at": "2026-12-30T05:30:04Z",
+  "finished_at": "2026-12-30T05:34:43Z",
+  "tools": {
+    "observer": "8730457",
+    "python": "3.12.16",
+    "cosign": "v3.1.7",
+    "gpg": "gpg (GnuPG) 2.4.7"
+  },
+  "scope": {
+    "channels": [
+      "stable-5.0"
+    ],
+    "archs": [
+      "x86_64",
+      "aarch64",
+      "s390x",
+      "ppc64le"
+    ]
+  },
+  "queries": [
+    {
+      "kind": "channels",
+      "url": "https://api.github.com/repos/openshift/cincinnati-graph-data/contents/channels",
+      "fetched_at": "2026-12-30T05:34:44Z",
+      "http_status": 200,
+      "sha256": "sha256:b42b2e136c94f54f4599d302243bc8d893452968e24aa60cb9a0160755b3d3d3",
+      "size": 75011
+    },
+    {
+      "kind": "graph",
+      "url": "https://api.openshift.com/api/upgrades_info/v1/graph?channel=stable-5.0&arch=amd64",
+      "fetched_at": "2026-12-30T05:34:44Z",
+      "http_status": 200,
+      "sha256": "sha256:a1181ae2fde4efe411b73d14f7cb062ecdd54aa07ca64e2019d925ef3bfe69a9"
+    },
+    {
+      "kind": "graph",
+      "url": "https://api.openshift.com/api/upgrades_info/v1/graph?channel=stable-5.0&arch=arm64",
+      "fetched_at": "2026-12-30T05:34:45Z",
+      "http_status": 200,
+      "sha256": "sha256:331ad877b12dc56e5a77ccdc77e52d02a7de8500ecb58d2bcb36af6b386d8e26"
+    },
+    {
+      "kind": "graph",
+      "url": "https://api.openshift.com/api/upgrades_info/v1/graph?channel=stable-5.0&arch=s390x",
+      "fetched_at": "2026-12-30T05:34:45Z",
+      "http_status": 200,
+      "sha256": "sha256:753194ba8bab83f889a07c11e0808358e8e3a59f35187c21107d00f405528ce3"
+    },
+    {
+      "kind": "graph",
+      "url": "https://api.openshift.com/api/upgrades_info/v1/graph?channel=stable-5.0&arch=ppc64le",
+      "fetched_at": "2026-12-30T05:34:46Z",
+      "http_status": 200,
+      "sha256": "sha256:8a6354bcba1b21c9d91064d6aa0031df14b1fa05daa60f21939c355cf38f0b09"
+    },
+    {
+      "kind": "graph",
+      "url": "https://api.openshift.com/api/upgrades_info/v1/graph?channel=stable-5.0&arch=multi",
+      "fetched_at": "2026-12-30T05:34:46Z",
+      "http_status": 200,
+      "sha256": "sha256:3f9abc2cef01dd98079325f5ac175837df2e45c121d0be20b90e39ff07370723"
+    }
+  ],
+  "graphs": {
+    "stable-5.0": {
+      "amd64": {
+        "snapshot_sha256": "sha256:a1181ae2fde4efe411b73d14f7cb062ecdd54aa07ca64e2019d925ef3bfe69a9",
+        "nodes": 6,
+        "edges": 15,
+        "conditional_edges": 0,
+        "latest": "5.0.6"
+      },
+      "arm64": {
+        "snapshot_sha256": "sha256:331ad877b12dc56e5a77ccdc77e52d02a7de8500ecb58d2bcb36af6b386d8e26",
+        "nodes": 6,
+        "edges": 15,
+        "conditional_edges": 0,
+        "latest": "5.0.6"
+      },
+      "s390x": {
+        "snapshot_sha256": "sha256:753194ba8bab83f889a07c11e0808358e8e3a59f35187c21107d00f405528ce3",
+        "nodes": 6,
+        "edges": 15,
+        "conditional_edges": 0,
+        "latest": "5.0.6"
+      },
+      "ppc64le": {
+        "snapshot_sha256": "sha256:8a6354bcba1b21c9d91064d6aa0031df14b1fa05daa60f21939c355cf38f0b09",
+        "nodes": 6,
+        "edges": 15,
+        "conditional_edges": 0,
+        "latest": "5.0.6"
+      },
+      "multi": {
+        "snapshot_sha256": "sha256:3f9abc2cef01dd98079325f5ac175837df2e45c121d0be20b90e39ff07370723",
+        "nodes": 6,
+        "edges": 15,
+        "conditional_edges": 0,
+        "latest": "5.0.6"
+      }
+    }
+  },
+  "added": {
+    "keys": [],
+    "releases": [],
+    "signatures": [],
+    "artifacts": []
+  },
+  "checks": {
+    "signatures": {
+      "total": 120,
+      "ok": 120,
+      "failed": 0,
+      "unchecked": 0,
+      "changed": []
+    },
+    "artifacts": {
+      "total": 96,
+      "unchanged": 96,
+      "changed_or_missing": []
+    }
+  },
+  "alerts": [],
+  "previous": {
+    "path": "cycles/2026/12/29/173004.json",
+    "sha256": "fd13f4e0ee3ed09fb3b1c3ca0e544da7db4fb4b7e1b3b01bdd3cc4529478b061"
+  }
+}
